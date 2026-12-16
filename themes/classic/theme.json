@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Classic",
+    "light": {
+        "primary": "#0a4aa8",
+        "primaryHover": "#083a85",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#c6c6c6",
+        "bodyColor": "#000000",
+        "muted": "#3a3a3a",
+        "surface": "#d6d6d6",
+        "border": "#808080",
+        "inputBorder": "#404040",
+        "danger": "#9b0000"
+    },
+    "dark": {
+        "primary": "#6ea8fe",
+        "primaryHover": "#9ec5fe",
+        "onPrimary": "#000000",
+        "bodyBg": "#3a3a3a",
+        "bodyColor": "#f2f2f2",
+        "muted": "#c8c8c8",
+        "surface": "#454545",
+        "border": "#6a6a6a",
+        "inputBorder": "#a0a0a0",
+        "danger": "#ffa3a3"
+    },
+    "radius": 0,
+    "fontFamily": "Tahoma, Verdana, Geneva, sans-serif",
+    "shadow": "none"
+}

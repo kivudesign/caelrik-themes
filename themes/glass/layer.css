@@ -1,0 +1,286 @@
+
+/* ------------------------------------------------------------------------------------------
+ * Caelrik Glass: the look on top of the tokens above.
+ * Custom properties and light overrides of Bootstrap 5.3 and caelrik.css only, so it ships as
+ * one theme file: load it after caelrik.css (Assets::tags(customTheme: ...)).
+ * Inter is not loaded here: add it to your page, or the stack falls back to system-ui.
+ * ---------------------------------------------------------------------------------------- */
+
+:root,
+[data-bs-theme=light] {
+  --bs-body-font-size: 0.875rem;
+  --bs-secondary-bg: #e8eaf1;
+  --bs-primary-bg-subtle: #e7f0ff;
+  --bs-primary-border-subtle: #c5dbfe;
+  --bs-border-radius-sm: 0.375rem;
+  --bs-border-radius-lg: 0.875rem;
+  --bs-border-radius-xl: 1.125rem;
+  --bs-box-shadow-sm: 0 1px 2px rgba(20, 24, 40, 0.05);
+  --bs-box-shadow: 0 8px 24px -6px rgba(20, 24, 40, 0.1), 0 1px 3px rgba(20, 24, 40, 0.05);
+  --bs-box-shadow-lg: 0 24px 48px -12px rgba(20, 24, 40, 0.18), 0 2px 6px rgba(20, 24, 40, 0.06);
+  --caelrik-panel-bg: #ffffff;
+  --caelrik-glass-bg: rgba(255, 255, 255, 0.72);
+  --caelrik-glass-border: rgba(20, 24, 40, 0.08);
+  --caelrik-glass-blur: 18px;
+  --caelrik-surface-shadow: var(--bs-box-shadow-sm);
+  --caelrik-grid-header-bg: transparent;
+  --caelrik-grid-header-color: var(--bs-secondary-color);
+  --caelrik-grid-header-font-weight: 500;
+  --caelrik-row-selected: rgba(13, 110, 253, 0.07);
+  --caelrik-row-hover: rgba(20, 24, 40, 0.025);
+}
+
+[data-bs-theme=dark] {
+  --bs-secondary-bg: #232734;
+  --bs-primary-bg-subtle: #0f2344;
+  --bs-primary-border-subtle: #1e3f73;
+  --bs-box-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --bs-box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --bs-box-shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --caelrik-panel-bg: #13151d;
+  --caelrik-glass-bg: rgba(22, 25, 34, 0.72);
+  --caelrik-glass-border: rgba(255, 255, 255, 0.08);
+  --caelrik-row-selected: rgba(110, 168, 254, 0.12);
+  --caelrik-row-hover: rgba(255, 255, 255, 0.03);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Glass: frosted, slightly see-through layers. Opt in with .caelrik-glass; toasts,
+ * dialogs and menus get it by default. Solid where the browser has no blur. */
+.caelrik-glass,
+.caelrik-toast,
+.modal-content,
+.dropdown-menu,
+.caelrik-menu-list {
+  background-color: var(--caelrik-glass-bg);
+  border: 1px solid var(--caelrik-glass-border);
+  -webkit-backdrop-filter: blur(var(--caelrik-glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--caelrik-glass-blur)) saturate(1.4);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .caelrik-glass,
+  .caelrik-toast,
+  .modal-content,
+  .dropdown-menu,
+  .caelrik-menu-list {
+    background-color: var(--caelrik-panel-bg);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .caelrik-glass,
+  .caelrik-toast,
+  .modal-content,
+  .dropdown-menu,
+  .caelrik-menu-list {
+    background-color: var(--caelrik-panel-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.modal-content,
+.dropdown-menu,
+.caelrik-menu-list {
+  box-shadow: var(--bs-box-shadow-lg);
+}
+
+/* Panels: white cards with a hairline border and a soft shadow. */
+.card {
+  --bs-card-bg: var(--caelrik-panel-bg);
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 1px);
+  --bs-card-cap-bg: transparent;
+  box-shadow: var(--caelrik-surface-shadow);
+}
+
+/* Admin layout: the app bar is glass. The sidebar is a solid panel, so the menu reads
+ * cleanly over anything behind it, and floats as a rounded panel on large screens. */
+.caelrik-admin-sidebar {
+  --bs-offcanvas-bg: var(--caelrik-panel-bg);
+  background-color: var(--caelrik-panel-bg);
+  border: 1px solid var(--bs-border-color);
+}
+
+.caelrik-appbar.bg-body {
+  background-color: var(--caelrik-glass-bg) !important;
+  border-color: var(--caelrik-glass-border) !important;
+  -webkit-backdrop-filter: blur(var(--caelrik-glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--caelrik-glass-blur)) saturate(1.4);
+}
+
+@media (min-width: 992px) {
+  .caelrik-admin-sidebar {
+    top: 4.25rem;
+    flex-basis: 15rem;
+    max-height: calc(100vh - 5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+}
+
+/* Navigation: quiet links, the current page tinted, counts as plain numbers. */
+.caelrik-nav-link {
+  min-height: 2rem;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+.caelrik-nav-link:hover {
+  background-color: rgba(var(--bs-body-color-rgb), 0.05);
+}
+
+.caelrik-nav-link[aria-current] {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+}
+
+.caelrik-nav-badge.badge {
+  background-color: transparent !important;
+  color: var(--bs-secondary-color) !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.caelrik-nav-link[aria-current] .caelrik-nav-badge.badge {
+  color: var(--bs-primary-text-emphasis) !important;
+}
+
+/* Buttons and fields: a bit smaller and rounder. */
+.btn {
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-x: 0.875rem;
+  --bs-btn-border-radius: 0.5rem;
+  --bs-btn-border-radius-sm: 0.4375rem;
+}
+
+.btn-primary {
+  box-shadow: 0 1px 2px rgba(var(--bs-primary-rgb), 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.form-control,
+.form-select {
+  --bs-border-radius: 0.5rem;
+  background-color: var(--caelrik-panel-bg);
+}
+
+/* Focus: a solid ring in the accent, easier to see than the 25% tint. */
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus-visible,
+.caelrik-nav-link:focus-visible,
+.caelrik-chip-remove:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+  outline-offset: 0;
+  border-color: var(--bs-primary);
+}
+
+/* Badges: soft tints with readable text (Bootstrap's subtle pairs keep 4.5:1). */
+.badge {
+  --bs-badge-font-weight: 500;
+  --bs-badge-padding-x: 0.6em;
+  --bs-badge-padding-y: 0.35em;
+}
+
+.badge.text-bg-primary { background-color: var(--bs-primary-bg-subtle) !important; color: var(--bs-primary-text-emphasis) !important; }
+.badge.text-bg-secondary { background-color: var(--bs-secondary-bg) !important; color: var(--bs-body-color) !important; }
+.badge.text-bg-success { background-color: var(--bs-success-bg-subtle) !important; color: var(--bs-success-text-emphasis) !important; }
+.badge.text-bg-danger { background-color: var(--bs-danger-bg-subtle) !important; color: var(--bs-danger-text-emphasis) !important; }
+.badge.text-bg-warning { background-color: var(--bs-warning-bg-subtle) !important; color: var(--bs-warning-text-emphasis) !important; }
+.badge.text-bg-info { background-color: var(--bs-info-bg-subtle) !important; color: var(--bs-info-text-emphasis) !important; }
+
+/* Progress: thin bars on a light track. */
+.caelrik-progress-bar { height: 0.25rem; }
+.caelrik-progress-sm .caelrik-progress-bar { height: 0.1875rem; }
+.caelrik-progress-lg .caelrik-progress-bar { height: 0.5rem; }
+.caelrik-progress-text { font-size: 0.8125rem; }
+
+/* Grid: no stripes or header fill, small muted headers, roomy rows, the selected row tinted. */
+.caelrik-grid {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--caelrik-row-hover);
+  --bs-table-border-color: var(--bs-border-color);
+  margin-bottom: 0;
+}
+
+.caelrik-grid thead th {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.caelrik-grid > tbody > tr > * {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  vertical-align: middle;
+}
+
+.caelrik-grid {
+  --bs-table-active-bg: var(--caelrik-row-selected);
+}
+
+.caelrik-grid > tbody > tr.selected > *,
+.caelrik-grid > tbody > tr:has(.caelrik-grid-select :checked) > * {
+  --bs-table-bg-state: var(--caelrik-row-selected);
+}
+
+.caelrik-grid caption {
+  color: var(--bs-secondary-color);
+}
+
+/* Stats: number first, label small. */
+.caelrik-stat-label {
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.caelrik-stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Notifications: glass cards in the body color, the icon carries the type. */
+.caelrik-toast,
+.caelrik-toast-success,
+.caelrik-toast-error,
+.caelrik-toast-info,
+.caelrik-toast-warning {
+  --bs-toast-color: var(--bs-body-color);
+  --bs-toast-bg: var(--caelrik-glass-bg);
+  --bs-toast-border-color: var(--caelrik-glass-border);
+  --bs-toast-border-radius: var(--bs-border-radius-lg);
+  --bs-toast-box-shadow: var(--bs-box-shadow-lg);
+  box-shadow: var(--bs-box-shadow-lg);
+}
+
+.caelrik-toast-success .caelrik-toast-icon { color: var(--bs-success-text-emphasis); }
+.caelrik-toast-error .caelrik-toast-icon { color: var(--bs-danger-text-emphasis); }
+.caelrik-toast-info .caelrik-toast-icon { color: var(--bs-info-text-emphasis); }
+.caelrik-toast-warning .caelrik-toast-icon { color: var(--bs-warning-text-emphasis); }
+.caelrik-toast .btn-close { filter: none; }
+[data-bs-theme=dark] .caelrik-toast .btn-close { filter: var(--bs-btn-close-white-filter); }
+
+/* Small parts. */
+.caelrik-chip { border-radius: 50rem; background-color: var(--bs-secondary-bg); }
+.caelrik-form .caelrik-otp-slot { border-radius: 0.5rem; background-color: var(--caelrik-panel-bg); }
+.caelrik-toolbar-separator { opacity: 0.6; }

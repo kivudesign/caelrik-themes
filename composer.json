@@ -1,0 +1,13 @@
+{
+    "name": "caelrik/themes",
+    "description": "Ready-made themes for Caelrik UI.",
+    "type": "library",
+    "license": "MIT",
+    "require-dev": {
+        "php": ">=8.2",
+        "caelrik/ui": "*"
+    },
+    "scripts": {
+        "build": "php bin/build.php"
+    }
+}

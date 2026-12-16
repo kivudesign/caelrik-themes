@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Retro",
+    "light": {
+        "primary": "#0b5ed7",
+        "primaryHover": "#084298",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#fbf5e6",
+        "bodyColor": "#1b1a17",
+        "muted": "#5c574b",
+        "surface": "#f2e9d3",
+        "border": "#dccfae",
+        "inputBorder": "#1b1a17",
+        "danger": "#b42318"
+    },
+    "dark": {
+        "primary": "#6ea8fe",
+        "primaryHover": "#9ec5fe",
+        "onPrimary": "#000000",
+        "bodyBg": "#16140f",
+        "bodyColor": "#f3ead6",
+        "muted": "#b8ae97",
+        "surface": "#221f18",
+        "border": "#3b3629",
+        "inputBorder": "#cfc4ab",
+        "danger": "#f2848c"
+    },
+    "radius": 0.375,
+    "fontFamily": "\"Space Grotesk\", system-ui, sans-serif",
+    "shadow": "none"
+}

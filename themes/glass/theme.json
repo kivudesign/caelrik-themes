@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Glass",
+    "light": {
+        "primary": "#0d6efd",
+        "primaryHover": "#0a58ca",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#ffffff",
+        "bodyColor": "#1d2130",
+        "muted": "#5d6374",
+        "surface": "#f3f5f9",
+        "border": "#e3e6ee",
+        "inputBorder": "#878d9c",
+        "danger": "#c42f3c"
+    },
+    "dark": {
+        "primary": "#6ea8fe",
+        "primaryHover": "#9ec5fe",
+        "onPrimary": "#000000",
+        "bodyBg": "#0e1016",
+        "bodyColor": "#e6e8ef",
+        "muted": "#9ba2b3",
+        "surface": "#171a23",
+        "border": "#262a36",
+        "inputBorder": "#6c7387",
+        "danger": "#f2848c"
+    },
+    "radius": 0.625,
+    "fontFamily": "Inter, system-ui, sans-serif",
+    "shadow": "subtle"
+}

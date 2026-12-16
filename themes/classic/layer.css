@@ -1,0 +1,437 @@
+/* ------------------------------------------------------------------------------------------
+ * Caelrik Classic: the look on top of the tokens above.
+ * A 1990s desktop: grey window faces, bevelled buttons and fields, white sunken wells, blue
+ * title bars and selections, square corners. Custom properties and light overrides of
+ * Bootstrap 5.3 and caelrik.css only, so it ships as one theme file: load it after caelrik.css
+ * (Assets::tags(customTheme: ...)). Pixelify Sans (headings and numbers) is not loaded here:
+ * add it to your page, or the stack falls back to the body font.
+ * ---------------------------------------------------------------------------------------- */
+
+:root,
+[data-bs-theme=light] {
+  --caelrik-face: #c6c6c6;
+  --caelrik-bevel-hi: #ffffff;
+  --caelrik-bevel-mid: #e4e4e4;
+  --caelrik-bevel-lo: #808080;
+  --caelrik-bevel-dk: #0a0a0a;
+  --caelrik-field-bg: #ffffff;
+  --caelrik-titlebar-bg: #0a4aa8;
+  --caelrik-titlebar-color: #ffffff;
+  --caelrik-select-bg: #0a4aa8;
+  --caelrik-select-color: #ffffff;
+  --caelrik-select-muted: #dbe6f7;
+  --caelrik-pixel: "Pixelify Sans", Tahoma, Verdana, sans-serif;
+  --bs-body-font-size: 0.8125rem;
+  --bs-secondary-bg: #b8b8b8;
+  --bs-tertiary-bg: #d6d6d6;
+  --bs-primary-bg-subtle: #d6e2f5;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-box-shadow-sm: none;
+  --bs-box-shadow: none;
+  --bs-box-shadow-lg: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  --caelrik-surface-shadow: none;
+  --caelrik-grid-header-bg: var(--caelrik-face);
+  --caelrik-grid-header-color: var(--bs-body-color);
+  --caelrik-grid-header-font-weight: 400;
+}
+
+[data-bs-theme=dark] {
+  --caelrik-face: #3a3a3a;
+  --caelrik-bevel-hi: #7a7a7a;
+  --caelrik-bevel-mid: #555555;
+  --caelrik-bevel-lo: #1f1f1f;
+  --caelrik-bevel-dk: #000000;
+  --caelrik-field-bg: #1c1c1c;
+  --caelrik-titlebar-bg: #1d4e9a;
+  --caelrik-titlebar-color: #ffffff;
+  --caelrik-select-bg: #1d4e9a;
+  --caelrik-select-color: #ffffff;
+  --caelrik-select-muted: #d3def0;
+  --bs-secondary-bg: #4a4a4a;
+  --bs-tertiary-bg: #454545;
+  --bs-primary-bg-subtle: #142c52;
+}
+
+/* The two bevels everything is built from: raised (buttons, windows) and sunken (fields, wells). */
+:root,
+[data-bs-theme] {
+  --caelrik-raised: inset -1px -1px var(--caelrik-bevel-dk), inset 1px 1px var(--caelrik-bevel-hi),
+    inset -2px -2px var(--caelrik-bevel-lo), inset 2px 2px var(--caelrik-bevel-mid);
+  --caelrik-sunken: inset -1px -1px var(--caelrik-bevel-hi), inset 1px 1px var(--caelrik-bevel-lo),
+    inset -2px -2px var(--caelrik-bevel-mid), inset 2px 2px var(--caelrik-bevel-dk);
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--caelrik-pixel);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Windows: grey faces with a raised bevel. */
+.card {
+  --bs-card-bg: var(--caelrik-face);
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 0;
+  --bs-card-inner-border-radius: 0;
+  --bs-card-cap-bg: var(--caelrik-titlebar-bg);
+  --bs-card-cap-color: var(--caelrik-titlebar-color);
+  padding: 2px;
+  box-shadow: var(--caelrik-raised);
+}
+
+.modal-content,
+.dropdown-menu,
+.caelrik-menu-list {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--caelrik-face);
+  box-shadow: var(--caelrik-raised), var(--bs-box-shadow-lg);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--caelrik-select-bg);
+  color: var(--caelrik-select-color);
+}
+
+/* Admin layout: the app bar is a title bar, the sidebar a white sunken pane. */
+.caelrik-appbar.bg-body {
+  border: 0 !important;
+  background-color: var(--caelrik-titlebar-bg) !important;
+  color: var(--caelrik-titlebar-color);
+}
+
+.caelrik-appbar .navbar-brand,
+.caelrik-appbar .navbar-brand:hover {
+  color: var(--caelrik-titlebar-color);
+  font-family: var(--caelrik-pixel);
+}
+
+.caelrik-admin-sidebar {
+  --bs-offcanvas-bg: var(--caelrik-field-bg);
+  margin: 0.5rem;
+  padding: 0.375rem;
+  border: 0;
+  background-color: var(--caelrik-field-bg);
+  box-shadow: var(--caelrik-sunken);
+}
+
+@media (min-width: 992px) {
+  .caelrik-admin-sidebar {
+    top: 4rem;
+    flex-basis: 15rem;
+    max-height: calc(100vh - 4.5rem);
+  }
+}
+
+/* Navigation: plain rows, the current page highlighted like a selected item. */
+.caelrik-nav-link {
+  min-height: 1.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0;
+}
+
+.caelrik-nav-link:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+
+.caelrik-nav-link[aria-current] {
+  background-color: var(--caelrik-select-bg);
+  color: var(--caelrik-select-color);
+}
+
+.caelrik-nav-badge.badge {
+  border: 0;
+  background-color: transparent !important;
+  color: inherit !important;
+  font-weight: 400;
+}
+
+/* Buttons: raised, pressed in when clicked or on. The primary button gets the dark default ring. */
+.btn {
+  --bs-btn-font-weight: 400;
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-border-width: 0;
+  --bs-btn-border-radius: 0;
+  --bs-btn-border-radius-sm: 0;
+  --bs-btn-border-radius-lg: 0;
+  --bs-btn-box-shadow: none;
+  box-shadow: var(--caelrik-raised);
+}
+
+.btn.btn-outline-secondary,
+.btn.caelrik-action-button.btn-outline-secondary,
+.btn.btn-primary,
+.btn.caelrik-action-button.btn-primary {
+  --bs-btn-bg: var(--caelrik-face);
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-hover-bg: var(--caelrik-face);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-active-bg: var(--caelrik-face);
+  --bs-btn-active-color: var(--bs-body-color);
+  --bs-btn-disabled-bg: var(--caelrik-face);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+}
+
+.btn.btn-primary {
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--caelrik-bevel-dk), var(--caelrik-raised);
+}
+
+.btn:active,
+.btn.active,
+.btn-check:checked + .btn {
+  box-shadow: var(--caelrik-sunken);
+  padding-top: calc(var(--bs-btn-padding-y) + 1px);
+  padding-bottom: calc(var(--bs-btn-padding-y) - 1px);
+  padding-left: calc(var(--bs-btn-padding-x) + 1px);
+  padding-right: calc(var(--bs-btn-padding-x) - 1px);
+}
+
+.btn-check:checked + .btn {
+  background-image: repeating-conic-gradient(var(--caelrik-bevel-hi) 0 25%, var(--caelrik-face) 0 50%);
+  background-size: 2px 2px;
+}
+
+.btn-group {
+  gap: 2px;
+}
+
+.btn-group > .btn,
+.btn-group > .btn-check + .btn {
+  border-radius: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Fields: white sunken wells, square. */
+.form-control,
+.form-select {
+  --bs-border-width: 0;
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  padding-left: 0.5rem;
+  background-color: var(--caelrik-field-bg);
+  box-shadow: var(--caelrik-sunken);
+}
+
+.form-check-input {
+  --bs-border-width: 0;
+  border-radius: 0 !important;
+  background-color: var(--caelrik-field-bg);
+  box-shadow: var(--caelrik-sunken);
+}
+
+.form-check-input:checked {
+  background-color: var(--caelrik-titlebar-bg);
+}
+
+.form-switch .form-check-input {
+  border-radius: 0 !important;
+}
+
+/* Focus: buttons and links get the dotted focus box, fields a solid ring around the well. */
+.btn:focus-visible,
+.caelrik-nav-link:focus-visible,
+.caelrik-chip-remove:focus-visible,
+.page-link:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: -5px;
+  box-shadow: var(--caelrik-raised);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus-visible {
+  outline: 2px solid var(--caelrik-titlebar-bg);
+  outline-offset: 1px;
+  box-shadow: var(--caelrik-sunken);
+}
+
+/* Badges: small square labels with a dark edge. */
+.badge {
+  --bs-badge-font-weight: 400;
+  --bs-badge-padding-x: 0.5em;
+  --bs-badge-padding-y: 0.3em;
+  --bs-badge-border-radius: 0;
+  border: 1px solid var(--caelrik-bevel-lo);
+}
+
+.badge.rounded-pill { border-radius: 0 !important; }
+.badge.text-bg-primary { background-color: var(--bs-primary-bg-subtle) !important; color: var(--bs-primary-text-emphasis) !important; }
+.badge.text-bg-secondary { background-color: var(--bs-tertiary-bg) !important; color: var(--bs-body-color) !important; }
+.badge.text-bg-success { background-color: var(--bs-success-bg-subtle) !important; color: var(--bs-success-text-emphasis) !important; }
+.badge.text-bg-danger { background-color: var(--bs-danger-bg-subtle) !important; color: var(--bs-danger-text-emphasis) !important; }
+.badge.text-bg-warning { background-color: var(--bs-warning-bg-subtle) !important; color: var(--bs-warning-text-emphasis) !important; }
+.badge.text-bg-info { background-color: var(--bs-info-bg-subtle) !important; color: var(--bs-info-text-emphasis) !important; }
+
+/* Progress: block segments in a sunken track. */
+.caelrik-progress-bar {
+  height: 0.875rem;
+  padding: 2px;
+  border-radius: 0;
+  background-color: var(--caelrik-field-bg);
+  box-shadow: var(--caelrik-sunken);
+  --caelrik-progress-track: var(--caelrik-field-bg);
+}
+
+.caelrik-progress-sm .caelrik-progress-bar { height: 0.75rem; }
+.caelrik-progress-lg .caelrik-progress-bar { height: 1.125rem; }
+.caelrik-progress-bar::-webkit-progress-bar { background-color: transparent; }
+
+.caelrik-progress-bar::-webkit-progress-value {
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--caelrik-progress-color) 0 0.5rem, transparent 0.5rem 0.625rem);
+}
+
+.caelrik-progress-bar::-moz-progress-bar {
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--caelrik-progress-color) 0 0.5rem, transparent 0.5rem 0.625rem);
+}
+
+.caelrik-progress-text { font-size: 0.75rem; }
+
+/* Grid: a white list in a sunken well, raised column headers, a blue selection. */
+.caelrik-grid {
+  --bs-table-bg: var(--caelrik-field-bg);
+  --bs-table-striped-bg: var(--caelrik-field-bg);
+  --bs-table-hover-bg: var(--caelrik-field-bg);
+  --bs-table-border-color: transparent;
+  --bs-table-active-bg: var(--caelrik-select-bg);
+  --bs-table-active-color: var(--caelrik-select-color);
+  margin-bottom: 0;
+  background-color: var(--caelrik-field-bg);
+  box-shadow: var(--caelrik-sunken);
+}
+
+.caelrik-grid thead th {
+  padding-top: 0.3125rem;
+  padding-bottom: 0.3125rem;
+  border: 0;
+  box-shadow: var(--caelrik-raised);
+  white-space: nowrap;
+}
+
+.caelrik-grid > tbody > tr > * {
+  padding-top: 0.4375rem;
+  padding-bottom: 0.4375rem;
+  border-bottom: 0;
+  vertical-align: middle;
+}
+
+.caelrik-grid > tbody > tr.selected > *,
+.caelrik-grid > tbody > tr.table-active > *,
+.caelrik-grid > tbody > tr:has(.caelrik-grid-select :checked) > * {
+  --bs-table-bg-state: var(--caelrik-select-bg);
+  --bs-table-color-state: var(--caelrik-select-color);
+  --bs-body-color: var(--caelrik-select-color);
+  --bs-secondary-color: var(--caelrik-select-muted);
+  color: var(--caelrik-select-color);
+}
+
+.caelrik-grid caption {
+  color: var(--bs-secondary-color);
+}
+
+/* Stats: pixel numbers in small windows. */
+.caelrik-stat-label {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+}
+
+.caelrik-stat-value {
+  font-family: var(--caelrik-pixel);
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+/* Notifications: a raised window with a drop shadow. */
+.caelrik-toast,
+.caelrik-toast-success,
+.caelrik-toast-error,
+.caelrik-toast-info,
+.caelrik-toast-warning {
+  --bs-toast-color: var(--bs-body-color);
+  --bs-toast-bg: var(--caelrik-face);
+  --bs-toast-border-width: 0;
+  --bs-toast-border-radius: 0;
+  --bs-toast-box-shadow: none;
+  background-color: var(--caelrik-face);
+  box-shadow: var(--caelrik-raised), var(--bs-box-shadow-lg);
+}
+
+.caelrik-toast-success .caelrik-toast-icon { color: var(--bs-success-text-emphasis); }
+.caelrik-toast-error .caelrik-toast-icon { color: var(--bs-danger-text-emphasis); }
+.caelrik-toast-info .caelrik-toast-icon { color: var(--bs-info-text-emphasis); }
+.caelrik-toast-warning .caelrik-toast-icon { color: var(--bs-warning-text-emphasis); }
+.caelrik-toast .btn-close { filter: none; box-shadow: none; padding: 0.375rem; }
+[data-bs-theme=dark] .caelrik-toast .btn-close { filter: var(--bs-btn-close-white-filter); }
+
+/* Small parts. */
+.caelrik-chip {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--caelrik-face);
+  color: var(--bs-body-color);
+  box-shadow: var(--caelrik-raised);
+}
+
+.caelrik-avatar,
+.caelrik-avatar-initials {
+  border-radius: 0 !important;
+}
+
+.caelrik-avatar {
+  box-shadow: var(--caelrik-raised);
+}
+
+.caelrik-form .caelrik-otp-slot {
+  border: 0;
+  border-radius: 0;
+  background-color: var(--caelrik-field-bg);
+  box-shadow: var(--caelrik-sunken);
+}
+
+.caelrik-toolbar-separator {
+  align-self: stretch;
+  width: 2px;
+  border-left: 1px solid var(--caelrik-bevel-lo);
+  border-right: 1px solid var(--caelrik-bevel-hi);
+  background: none;
+  opacity: 1;
+}
+
+.pagination {
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: 0;
+  --bs-pagination-bg: var(--caelrik-face);
+  --bs-pagination-color: var(--bs-body-color);
+  --bs-pagination-hover-bg: var(--caelrik-face);
+  --bs-pagination-hover-color: var(--bs-body-color);
+  --bs-pagination-active-bg: var(--caelrik-face);
+  --bs-pagination-active-color: var(--bs-body-color);
+  --bs-pagination-disabled-bg: var(--caelrik-face);
+  gap: 2px;
+}
+
+.page-link {
+  box-shadow: var(--caelrik-raised);
+}
+
+.page-item.active .page-link {
+  font-weight: 700;
+  box-shadow: var(--caelrik-sunken);
+}
+
+@media (forced-colors: active) {
+  .btn,
+  .card,
+  .form-control,
+  .form-select,
+  .caelrik-chip {
+    border: 1px solid CanvasText;
+  }
+}
