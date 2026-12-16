@@ -33,8 +33,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Take screenshots
         run: node scripts/screenshots.mjs
-        env:
-          FONT_DEBUG: "1"
       - name: Commit screenshots
         run: |
           git config user.name "github-actions[bot]"

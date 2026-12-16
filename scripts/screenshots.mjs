@@ -39,10 +39,6 @@ for (const theme of themes) {
       await document.fonts.ready;
     });
     await page.waitForTimeout(300);
-    if (process.env.FONT_DEBUG) {
-      const info = await page.evaluate(() => getComputedStyle(document.querySelector('.caelrik-admin-title')).fontFamily + ' | ' + [...document.fonts].map((f) => `${f.family} ${f.weight} ${f.status}`).filter((s) => !s.includes('unloaded')).slice(0, 6).join(', ') + ' | sheets ' + [...document.styleSheets].map((s) => (s.href || 'inline').split('/').slice(-1)[0].slice(0, 40)).join(' '));
-      console.log(`::notice title=${theme}-${mode}::${info}`);
-    }
     // Size the window to the whole page, so the toast sits in the corner rather than over the form.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.setViewportSize({ width: 1440, height: Math.max(900, height) });

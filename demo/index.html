@@ -21,6 +21,7 @@
   var demoParams = new URLSearchParams(location.search);
   var demoTheme = CAELRIK_THEMES[demoParams.get('theme')] ? demoParams.get('theme') : 'classic';
   var demoMode = demoParams.get('mode') === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-bs-theme', demoMode);
   if (demoParams.get('shot')) document.documentElement.classList.add('demo-shot');
   document.write(
     '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + CAELRIK_THEMES[demoTheme].fonts + '&display=swap">' +
@@ -32,7 +33,7 @@
 </head>
 <body>
 
-<div class="demo-root" id="demo-root" data-bs-theme="light">
+<div class="demo-root" id="demo-root">
 <a class="visually-hidden-focusable caelrik-skip-link" href="#app-main">Skip to main content</a>
 <div id="app" class="caelrik-admin">
 
@@ -488,11 +489,9 @@ Dark mode
 </div>
 <script>
   (function () {
-    var root = document.getElementById('demo-root');
     var button = document.getElementById('demo-mode');
     var picker = document.getElementById('demo-theme-picker');
     function setMode(mode) {
-      root.setAttribute('data-bs-theme', mode);
       document.documentElement.setAttribute('data-bs-theme', mode);
       button.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
     }

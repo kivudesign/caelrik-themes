@@ -13,8 +13,8 @@ body { margin: 0; }
 .demo-row-open:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; border-radius: 0.25rem; }
 .demo-kbd { font-size: 0.6875rem; padding: 0.1rem 0.35rem; border: 1px solid var(--bs-border-color); border-radius: 0.3rem; color: var(--bs-secondary-color); }
 .demo-section-label { margin: 0.75rem 0.625rem 0.25rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bs-secondary-color); }
-.demo-root[data-bs-theme=dark] .demo-when-light,
-.demo-root[data-bs-theme=light] .demo-when-dark { display: none; }
+[data-bs-theme=dark] .demo-when-light,
+[data-bs-theme=light] .demo-when-dark { display: none; }
 @media (max-width: 991.98px) { .demo-root .caelrik-admin-sidebar { margin: 0.75rem; border-radius: var(--bs-border-radius-lg); } }
 
 /* The theme picker, left out of screenshots. */

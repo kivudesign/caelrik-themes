@@ -1,6 +1,6 @@
 /* Classic demo extras: a teal desktop with the app as one raised window. */
 .demo-root { padding: 12px; box-sizing: border-box; background-color: #2b6f6f; }
-.demo-root[data-bs-theme=dark] { background-color: #17393a; }
+[data-bs-theme=dark] .demo-root { background-color: #17393a; }
 .demo-root .caelrik-admin { padding: 3px; background-color: var(--caelrik-face); box-shadow: var(--caelrik-raised), 2px 2px 0 rgba(0, 0, 0, 0.35); }
 .demo-icon-tile { border-radius: 0; background: var(--caelrik-face); color: var(--bs-body-color); box-shadow: var(--caelrik-raised); }
 .demo-brand-tile { background: var(--caelrik-face); color: var(--bs-body-color); }
