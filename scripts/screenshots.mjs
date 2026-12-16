@@ -30,7 +30,15 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 for (const theme of themes) {
   for (const mode of ['light', 'dark']) {
     await page.goto(`${base}/demo/index.html?theme=${theme}&mode=${mode}&shot=1`, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
+    // Load the theme's web fonts before the shot: the browser only fetches a font once text needs it.
+    await page.evaluate(async () => {
+      const families = [...CAELRIK_THEMES[demoTheme].fonts.matchAll(/family=([^:&]+)/g)].map((m) => m[1].replace(/\+/g, ' '));
+      for (const family of families) {
+        for (const weight of [400, 500, 600, 700]) await document.fonts.load(`${weight} 16px "${family}"`, 'Caelrik');
+      }
+      await document.fonts.ready;
+    });
+    await page.waitForTimeout(300);
     // Size the window to the whole page, so the toast sits in the corner rather than over the form.
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     await page.setViewportSize({ width: 1440, height: Math.max(900, height) });
