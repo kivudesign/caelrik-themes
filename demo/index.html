@@ -125,16 +125,16 @@ Dark mode
 <div class="btn-group btn-group-sm" role="group" aria-label="Filter by status">
 
 <input type="radio" class="btn-check" name="demo-status" id="flt-all" checked>
-<label class="btn btn-outline-secondary caelrik-action-button" for="flt-all">All <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">9</span></label>
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-all">All <span class="demo-count">9</span></label>
 
 <input type="radio" class="btn-check" name="demo-status" id="flt-stable">
-<label class="btn btn-outline-secondary caelrik-action-button" for="flt-stable">Stable <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">6</span></label>
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-stable">Stable <span class="demo-count">6</span></label>
 
 <input type="radio" class="btn-check" name="demo-status" id="flt-beta">
-<label class="btn btn-outline-secondary caelrik-action-button" for="flt-beta">Beta <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">2</span></label>
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-beta">Beta <span class="demo-count">2</span></label>
 
 <input type="radio" class="btn-check" name="demo-status" id="flt-in-review">
-<label class="btn btn-outline-secondary caelrik-action-button" for="flt-in-review">In review <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">1</span></label>
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-in-review">In review <span class="demo-count">1</span></label>
 
 </div>
 </div>
@@ -470,7 +470,7 @@ Dark mode
 </div>
 
 
-<div class="toast-container position-fixed p-3 caelrik-toasts bottom-0 end-0" style="z-index: 1090">
+<div class="toast-container position-fixed p-3 caelrik-toasts bottom-0 start-0" style="z-index: 1090">
 <div class="toast fade show caelrik-toast caelrik-toast-success" role="status">
 <div class="d-flex align-items-start">
 <div class="toast-body d-flex gap-2 align-items-start"><svg class="caelrik-toast-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor" width="1.125em" height="1.125em" style="flex: none; margin-top: 0.1rem"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
@@ -493,6 +493,7 @@ Dark mode
     var picker = document.getElementById('demo-theme-picker');
     function setMode(mode) {
       root.setAttribute('data-bs-theme', mode);
+      document.documentElement.setAttribute('data-bs-theme', mode);
       button.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
     }
     setMode(demoMode);

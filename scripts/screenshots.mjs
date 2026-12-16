@@ -31,7 +31,11 @@ for (const theme of themes) {
   for (const mode of ['light', 'dark']) {
     await page.goto(`${base}/demo/index.html?theme=${theme}&mode=${mode}&shot=1`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: join(root, 'screenshots', `${theme}-${mode}.png`), fullPage: true });
+    // Size the window to the whole page, so the toast sits in the corner rather than over the form.
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: 1440, height: Math.max(900, height) });
+    await page.screenshot({ path: join(root, 'screenshots', `${theme}-${mode}.png`) });
+    await page.setViewportSize({ width: 1440, height: 900 });
     console.log(`screenshots/${theme}-${mode}.png`);
   }
 }

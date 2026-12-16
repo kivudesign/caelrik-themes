@@ -21,3 +21,4 @@ body { margin: 0; }
 .demo-picker { position: fixed; right: 1rem; bottom: 1rem; z-index: 2000; display: flex; gap: 0.5rem; align-items: center; padding: 0.5rem 0.75rem; border: 1px solid #c8c8c8; border-radius: 0.5rem; background: #fff; color: #111; font: 14px/1.2 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
 .demo-picker select { font: inherit; }
 .demo-shot .demo-picker { display: none; }
+.demo-count { margin-left: 0.25rem; opacity: 0.8; }

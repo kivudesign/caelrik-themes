@@ -11,6 +11,10 @@
   --bs-body-font-weight: 500;
 }
 
+:root {
+  --bs-body-font-size: 0.875rem;
+}
+
 :root,
 [data-bs-theme=light] {
   --bs-secondary-bg: #ebe3f8;
@@ -104,6 +108,7 @@
   --bs-table-hover-bg: var(--caelrik-row-hover);
   --bs-table-active-bg: var(--caelrik-row-selected);
   --bs-table-border-color: var(--bs-border-color);
+  --caelrik-grid-header-bg: var(--bs-tertiary-bg);
   margin-bottom: 0;
 }
 
