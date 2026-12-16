@@ -1,0 +1,31 @@
+{
+    "name": "Caelrik Soft",
+    "light": {
+        "primary": "#6d3fd1",
+        "primaryHover": "#552fa8",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#fbf8ff",
+        "bodyColor": "#24203a",
+        "muted": "#635d7d",
+        "surface": "#f3eefc",
+        "border": "#e4dcf5",
+        "inputBorder": "#8a80a8",
+        "danger": "#b4235a"
+    },
+    "dark": {
+        "primary": "#c4adff",
+        "primaryHover": "#dacdff",
+        "onPrimary": "#1b1233",
+        "bodyBg": "#141123",
+        "bodyColor": "#eeeaf9",
+        "muted": "#aaa3c4",
+        "surface": "#1d1931",
+        "border": "#2f2948",
+        "inputBorder": "#6f6890",
+        "danger": "#ff9bbd"
+    },
+    "radius": 1,
+    "fontFamily": "Quicksand, system-ui, sans-serif",
+    "shadow": "elevated"
+}
+

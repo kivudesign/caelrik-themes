@@ -1,0 +1,6 @@
+/* Glass demo extras: a faint grid behind the glass app bar. */
+.demo-root { background-image: linear-gradient(rgba(var(--bs-body-color-rgb), 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--bs-body-color-rgb), 0.035) 1px, transparent 1px); background-size: 32px 32px; }
+.demo-brand { letter-spacing: -0.01em; }
+.demo-title { letter-spacing: -0.015em; }
+.demo-icon-tile { border-radius: 0.5rem; }
+.demo-docs-box { border-radius: 0.75rem; }

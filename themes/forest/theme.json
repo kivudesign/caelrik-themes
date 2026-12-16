@@ -1,0 +1,31 @@
+{
+    "name": "Caelrik Forest",
+    "light": {
+        "primary": "#1e6b45",
+        "primaryHover": "#15502f",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#f7f8f3",
+        "bodyColor": "#1d2a22",
+        "muted": "#56645a",
+        "surface": "#eef1e7",
+        "border": "#d9dfcf",
+        "inputBorder": "#7f8b78",
+        "danger": "#a8321c"
+    },
+    "dark": {
+        "primary": "#7fd1a2",
+        "primaryHover": "#a6e3bf",
+        "onPrimary": "#08210f",
+        "bodyBg": "#101712",
+        "bodyColor": "#e8efe9",
+        "muted": "#a3b2a7",
+        "surface": "#18221b",
+        "border": "#2b392f",
+        "inputBorder": "#6b7d70",
+        "danger": "#ff9b85"
+    },
+    "radius": 0.75,
+    "fontFamily": "\"Nunito Sans\", system-ui, sans-serif",
+    "shadow": "subtle"
+}
+

@@ -1,0 +1,5 @@
+/* Soft demo extras: two pastel blobs behind the app. */
+.demo-root { background-image: radial-gradient(40rem 24rem at 0 0, rgba(var(--bs-primary-rgb), 0.1), transparent 70%), radial-gradient(36rem 24rem at 100% 100%, rgba(214, 51, 132, 0.07), transparent 70%); }
+.demo-title { font-weight: 700; }
+.demo-icon-tile { border-radius: 50rem; }
+.demo-docs-box { border: 0; border-radius: 1.25rem; background-color: var(--bs-primary-bg-subtle); }

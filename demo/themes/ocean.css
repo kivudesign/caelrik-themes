@@ -1,0 +1,4 @@
+/* Ocean demo extras: a pale wash from the top. */
+.demo-root { background-image: linear-gradient(180deg, rgba(var(--bs-primary-rgb), 0.07), transparent 22rem); }
+.demo-brand, .demo-title { font-weight: 800; letter-spacing: -0.02em; }
+.demo-icon-tile { border-radius: 0.625rem; }

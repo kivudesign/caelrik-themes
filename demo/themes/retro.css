@@ -1,0 +1,7 @@
+/* Retro demo extras: graph paper, an ink-outlined yellow brand tile, mono labels. */
+.demo-root { background-image: linear-gradient(rgba(var(--bs-body-color-rgb), 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--bs-body-color-rgb), 0.06) 1px, transparent 1px); background-size: 24px 24px; }
+.demo-brand, .demo-title { font-weight: 700; letter-spacing: -0.02em; }
+.demo-icon-tile { border-radius: var(--bs-border-radius-sm); border: 2px solid var(--caelrik-ink); background: var(--caelrik-accent); color: var(--caelrik-accent-ink); }
+.demo-docs-box { border-radius: var(--bs-border-radius); border: 2px dashed var(--caelrik-ink); }
+.demo-kbd, .demo-section-label { font-family: var(--caelrik-mono); }
+.demo-section-label { font-weight: 700; }

@@ -1,0 +1,31 @@
+{
+    "name": "Caelrik Mono",
+    "light": {
+        "primary": "#111111",
+        "primaryHover": "#3d3d3d",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#ffffff",
+        "bodyColor": "#111111",
+        "muted": "#5c5c5c",
+        "surface": "#f4f4f4",
+        "border": "#e2e2e2",
+        "inputBorder": "#8a8a8a",
+        "danger": "#b42318"
+    },
+    "dark": {
+        "primary": "#f2f2f2",
+        "primaryHover": "#ffffff",
+        "onPrimary": "#000000",
+        "bodyBg": "#0b0b0b",
+        "bodyColor": "#f2f2f2",
+        "muted": "#a8a8a8",
+        "surface": "#171717",
+        "border": "#2a2a2a",
+        "inputBorder": "#7a7a7a",
+        "danger": "#ff8a80"
+    },
+    "radius": 0.25,
+    "fontFamily": "\"IBM Plex Sans\", system-ui, sans-serif",
+    "shadow": "outlined"
+}
+

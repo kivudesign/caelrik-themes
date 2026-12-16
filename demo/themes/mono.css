@@ -1,0 +1,5 @@
+/* Mono demo extras: an inverted brand tile and mono labels. */
+.demo-brand, .demo-title { letter-spacing: -0.02em; }
+.demo-icon-tile { border-radius: var(--bs-border-radius-sm); }
+.demo-kbd, .demo-section-label { font-family: var(--caelrik-mono); }
+.demo-docs-box { background-color: transparent; border-color: var(--bs-body-color); }

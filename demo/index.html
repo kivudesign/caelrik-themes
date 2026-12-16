@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caelrik themes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@caelrik/ui@0.8.8/public/caelrik.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>
+  // Pick the theme from ?theme= and the mode from ?mode= (light or dark). ?shot=1 hides the picker.
+  var CAELRIK_THEMES = {
+    classic: { name: 'Caelrik Classic', fonts: 'family=Pixelify+Sans:wght@400;600;700' },
+    glass: { name: 'Caelrik Glass', fonts: 'family=Inter:wght@400;500;600;700' },
+    retro: { name: 'Caelrik Retro', fonts: 'family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700' },
+    mono: { name: 'Caelrik Mono', fonts: 'family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500' },
+    forest: { name: 'Caelrik Forest', fonts: 'family=Nunito+Sans:wght@400;600;700' },
+    ocean: { name: 'Caelrik Ocean', fonts: 'family=Manrope:wght@400;500;600;700;800' },
+    soft: { name: 'Caelrik Soft', fonts: 'family=Quicksand:wght@500;600;700' }
+  };
+  var demoParams = new URLSearchParams(location.search);
+  var demoTheme = CAELRIK_THEMES[demoParams.get('theme')] ? demoParams.get('theme') : 'classic';
+  var demoMode = demoParams.get('mode') === 'dark' ? 'dark' : 'light';
+  if (demoParams.get('shot')) document.documentElement.classList.add('demo-shot');
+  document.write(
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?' + CAELRIK_THEMES[demoTheme].fonts + '&display=swap">' +
+    '<link rel="stylesheet" href="../themes/' + demoTheme + '/caelrik-' + demoTheme + '.css">' +
+    '<link rel="stylesheet" href="demo.css">' +
+    '<link rel="stylesheet" href="themes/' + demoTheme + '.css">'
+  );
+</script>
+</head>
+<body>
+
+<div class="demo-root" id="demo-root" data-bs-theme="light">
+<a class="visually-hidden-focusable caelrik-skip-link" href="#app-main">Skip to main content</a>
+<div id="app" class="caelrik-admin">
+
+<header class="caelrik-appbar navbar border-bottom bg-body">
+<div class="container-fluid gap-2" style="padding: 0 1rem; min-height: 3.5rem; flex-wrap: wrap">
+<span class="navbar-brand demo-brand mb-0 h1 fs-5">
+<span class="demo-icon-tile demo-brand-tile">
+<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z"/></svg>
+</span>
+Caelrik
+<span class="badge text-bg-primary rounded-pill" style="font-size: 0.6875rem">0.8.8</span>
+</span>
+<div class="caelrik-appbar-end ms-auto d-flex align-items-center gap-2">
+<div class="position-relative" style="width: 15rem; max-width: 52vw">
+<label for="demo-search" class="visually-hidden">Search components</label>
+<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%); color: var(--bs-secondary-color)"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg>
+<input id="demo-search" type="search" class="form-control form-control-sm" placeholder="Search components" value="" style="padding-left: 2.1rem; padding-right: 2.6rem">
+<span class="demo-kbd" aria-hidden="true" style="position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%)">/</span>
+</div>
+<button type="button" id="demo-mode" class="btn btn-sm caelrik-action-button btn-outline-secondary" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 0.4rem">
+<span class="demo-when-dark">
+<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>
+</span>
+<span class="demo-when-light">
+<svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></svg>
+</span>
+Dark mode
+</button>
+<span class="caelrik-avatar caelrik-avatar-md text-bg-primary" role="img" aria-label="Signed in as the maintainer, online"><span class="caelrik-avatar-initials" aria-hidden="true">IB</span><span class="caelrik-avatar-status caelrik-avatar-status-online" aria-hidden="true"></span></span>
+</div>
+</div>
+</header>
+
+<div class="caelrik-admin-body" style="flex-wrap: wrap">
+<aside class="caelrik-admin-sidebar offcanvas-lg offcanvas-start" id="app-sidebar" aria-label="Navigation" style="flex: 1 1 15rem; max-width: 100%">
+<div class="offcanvas-body" style="display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem">
+<nav id="nav" class="caelrik-nav" aria-label="Component categories" style="padding: 0">
+<ul class="caelrik-nav-list list-unstyled">
+
+<li><a class="caelrik-nav-link" href="#app-main" aria-current="page"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 1H1v14h5zm9 0h-5v5h5zm0 9v5h-5v-5zM0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zm1 8a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h5a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1z"/></svg>All components</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">32</span></a></li>
+
+</ul>
+<p class="demo-section-label" id="nav-cat-label">Categories</p>
+<ul class="caelrik-nav-list list-unstyled" aria-labelledby="nav-cat-label">
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/><path d=""/></svg>Data</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">5</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 1.018a7 7 0 0 0-4.79 11.566L7.5 7.793zm1 0V7.5h6.482A7 7 0 0 0 8.5 1.018M14.982 8.5H8.207l-4.79 4.79A7 7 0 0 0 14.982 8.5M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8"/><path d=""/></svg>Charts</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">6</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>Planning</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">4</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zM2 1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 8a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zm.854-3.646a.5.5 0 0 1-.708 0l-1-1a.5.5 0 1 1 .708-.708l.646.647 1.646-1.647a.5.5 0 1 1 .708.708zm0 8a.5.5 0 0 1-.708 0l-1-1a.5.5 0 0 1 .708-.708l.646.647 1.646-1.647a.5.5 0 0 1 .708.708zM7 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zm0-5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 8a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/><path d=""/></svg>Forms</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">2</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>Editors</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">1</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v.64c.57.265.94.876.856 1.546l-.64 5.124A2.5 2.5 0 0 1 12.733 15H3.266a2.5 2.5 0 0 1-2.481-2.19l-.64-5.124A1.5 1.5 0 0 1 1 6.14zM2 6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3H2.5a.5.5 0 0 0-.5.5zm-.367 1a.5.5 0 0 0-.496.562l.64 5.124A1.5 1.5 0 0 0 3.266 14h9.468a1.5 1.5 0 0 0 1.489-1.314l.64-5.124A.5.5 0 0 0 14.367 7z"/><path d=""/></svg>Documents</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">4</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882zm3.515 7.008L14.438 10 8 13.433 1.562 10 4.25 8.567l3.515 1.874a.5.5 0 0 0 .47 0zM8 9.433 1.562 6 8 2.567 14.438 6z"/><path d=""/></svg>Layout</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">7</span></a></li>
+
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/><path d=""/></svg>Feedback</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">3</span></a></li>
+
+</ul>
+<p class="demo-section-label" id="nav-tools-label">Tools</p>
+<ul class="caelrik-nav-list list-unstyled" aria-labelledby="nav-tools-label">
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m4 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M5.5 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/><path d="M16 8c0 3.15-1.866 2.585-3.567 2.07C11.42 9.763 10.465 9.473 10 10c-.603.683-.475 1.819-.351 2.92C9.826 14.495 9.996 16 8 16a8 8 0 1 1 8-8m-8 7c.611 0 .654-.171.655-.176.078-.146.124-.464.07-1.119-.014-.168-.037-.37-.061-.591-.052-.464-.112-1.005-.118-1.462-.01-.707.083-1.61.704-2.314.369-.417.845-.578 1.272-.618.404-.038.812.026 1.16.104.343.077.702.186 1.025.284l.028.008c.346.105.658.199.953.266.653.148.904.083.991.024C14.717 9.38 15 9.161 15 8a7 7 0 1 0-7 7"/></svg>Theme builder</span></a></li>
+<li><a class="caelrik-nav-link" href="#app-main"><span style="display: inline-flex; gap: 0.6rem; align-items: center"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.404.961L10.404 2zm3.564 1.426L5.596 5 8 5.961 14.154 3.5zm3.25 1.7-6.5 2.6v7.922l6.5-2.6V4.24zM7.5 14.762V6.838L1 4.239v7.923zM7.443.184a1.5 1.5 0 0 1 1.114 0l7.129 2.852A.5.5 0 0 1 16 3.5v8.662a1 1 0 0 1-.629.928l-7.185 2.874a.5.5 0 0 1-.372 0L.63 13.09a1 1 0 0 1-.63-.928V3.5a.5.5 0 0 1 .314-.464z"/></svg>Releases</span> <span class="badge rounded-pill text-bg-secondary caelrik-nav-badge">2</span></a></li>
+</ul>
+</nav>
+
+<div class="demo-docs-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.625rem">
+<p style="margin: 0; font-weight: 600; font-size: 0.8125rem">Docs build</p>
+<p style="margin: 0; font-size: 0.75rem; color: var(--bs-secondary-color)">2 of 3 jobs</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 0.625rem">
+<div class="caelrik-progress caelrik-progress-primary caelrik-progress-sm" id="b1"><div class="caelrik-progress-text"><span class="caelrik-progress-label" id="b1-label">VitePress site</span><span class="caelrik-progress-value" aria-hidden="true">72%</span></div><progress class="caelrik-progress-bar" id="b1-bar" max="100" value="72" aria-labelledby="b1-label">72%</progress></div>
+<div class="caelrik-progress caelrik-progress-success caelrik-progress-sm" id="b2"><div class="caelrik-progress-text"><span class="caelrik-progress-label" id="b2-label">PHPUnit</span><span class="caelrik-progress-value" aria-hidden="true">100%</span></div><progress class="caelrik-progress-bar" id="b2-bar" max="100" value="100" aria-labelledby="b2-label">100%</progress></div>
+<div class="caelrik-progress caelrik-progress-warning caelrik-progress-sm" id="b3"><div class="caelrik-progress-text"><span class="caelrik-progress-label" id="b3-label">Playwright, axe-core</span><span class="caelrik-progress-value" aria-hidden="true">41%</span></div><progress class="caelrik-progress-bar" id="b3-bar" max="100" value="41" aria-labelledby="b3-label">41%</progress></div>
+</div>
+</div>
+</div>
+</aside>
+
+<main class="caelrik-admin-main" id="app-main" style="flex: 999 1 640px; padding: 1.25rem 1.25rem 2rem">
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1rem">
+<div>
+<h1 class="caelrik-admin-title demo-title h3">All components</h1>
+<p style="margin: 0; color: var(--bs-secondary-color)">32 components, 9 shown on this page <span class="badge text-bg-secondary rounded-pill" style="margin-left: 0.25rem">Sample data</span></p>
+</div>
+<div class="btn-group btn-group-sm" role="group" aria-label="Filter by status">
+
+<input type="radio" class="btn-check" name="demo-status" id="flt-all" checked>
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-all">All <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">9</span></label>
+
+<input type="radio" class="btn-check" name="demo-status" id="flt-stable">
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-stable">Stable <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">6</span></label>
+
+<input type="radio" class="btn-check" name="demo-status" id="flt-beta">
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-beta">Beta <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">2</span></label>
+
+<input type="radio" class="btn-check" name="demo-status" id="flt-in-review">
+<label class="btn btn-outline-secondary caelrik-action-button" for="flt-in-review">In review <span style="color: var(--bs-secondary-color); margin-left: 0.25rem">1</span></label>
+
+</div>
+</div>
+
+<ul id="stats" class="caelrik-stats caelrik-stats-cols-4" aria-label="Overview" style="margin-bottom: 1rem">
+<li><div class="caelrik-stat card caelrik-stat-primary"><div class="card-body"><p class="caelrik-stat-label">Components</p><p class="caelrik-stat-value">32</p><p class="caelrik-stat-trend caelrik-stat-trend-good"><span aria-hidden="true" class="caelrik-stat-arrow">▲</span> <span class="caelrik-stat-change">Up 3</span> <span class="caelrik-stat-period">this release</span></p></div></div></li>
+<li><div class="caelrik-stat card caelrik-stat-primary"><div class="card-body"><p class="caelrik-stat-label">Docs coverage</p><p class="caelrik-stat-value">82%</p><p class="caelrik-stat-trend caelrik-stat-trend-good"><span aria-hidden="true" class="caelrik-stat-arrow">▲</span> <span class="caelrik-stat-change">Up 4%</span> <span class="caelrik-stat-period">this month</span></p></div></div></li>
+<li><div class="caelrik-stat card caelrik-stat-primary"><div class="card-body"><p class="caelrik-stat-label">Theme contrast checks</p><p class="caelrik-stat-value">20 / 20</p><p class="caelrik-stat-trend caelrik-stat-trend-good"><span class="caelrik-stat-period">WCAG 2.2 AA, light and dark</span></p></div></div></li>
+<li><div class="caelrik-stat card caelrik-stat-primary"><div class="card-body"><p class="caelrik-stat-label">Open issues</p><p class="caelrik-stat-value">14</p><p class="caelrik-stat-trend caelrik-stat-trend-good"><span aria-hidden="true" class="caelrik-stat-arrow">▼</span> <span class="caelrik-stat-change">Down 5</span> <span class="caelrik-stat-period">this week</span></p></div></div></li>
+</ul>
+
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start">
+
+<section class="card" aria-labelledby="g-title" style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--bs-border-color)">
+<div id="tb" class="caelrik-toolbar" role="toolbar" aria-label="Component actions">
+<div class="caelrik-toolbar-item"><a href="#app-main" class="btn btn-sm caelrik-action-button btn-primary" style="display: inline-flex; align-items: center; gap: 0.35rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></svg>New component</a></div>
+<div class="caelrik-toolbar-item"><a href="#app-main" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="display: inline-flex; align-items: center; gap: 0.35rem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></svg>Export</a></div>
+<span class="caelrik-toolbar-separator" aria-hidden="true"></span>
+<div class="caelrik-toolbar-item"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" aria-label="Filters"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M2 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5"/></svg></button></div>
+<div class="caelrik-toolbar-item"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" aria-label="Refresh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9"/><path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"/></svg></button></div>
+</div>
+<p role="status" style="margin: 0; font-size: 0.8125rem; color: var(--bs-secondary-color)">1 selected</p>
+</div>
+
+<div style="overflow-x: auto">
+<table id="g" class="table table-striped table-hover w-100 caelrik-grid" style="min-width: 780px">
+<caption class="visually-hidden">Components</caption>
+<thead>
+<tr>
+<th scope="col" class="caelrik-grid-select" style="width: 4%; padding-left: 0.875rem"><input type="checkbox" class="form-check-input" aria-label="Select all rows on this page"></th>
+<th scope="col" style="width: 34%">Component</th>
+<th scope="col" style="width: 12%">Category</th>
+<th scope="col" style="width: 13%">Status</th>
+<th scope="col" style="width: 19%">Docs coverage</th>
+<th scope="col" style="width: 12%">Updated</th>
+<th scope="col" style="width: 6%"><span class="visually-hidden">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+
+<tr class="table-active">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="grid" aria-label="Select Grid" checked></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/><path d=""/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Grid">Grid</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Grid::make() · DataTables</div>
+</div>
+</div>
+</td>
+<td>Data</td>
+<td><span class="badge text-bg-success rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Stable</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-grid">Docs coverage of Grid</span><span class="caelrik-progress-value" aria-hidden="true">96%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="96" aria-labelledby="g-docs-grid">96%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Today, 18:38</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Grid"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="form" aria-label="Select Form"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 2.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zM2 1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 8a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2zm.854-3.646a.5.5 0 0 1-.708 0l-1-1a.5.5 0 1 1 .708-.708l.646.647 1.646-1.647a.5.5 0 1 1 .708.708zm0 8a.5.5 0 0 1-.708 0l-1-1a.5.5 0 0 1 .708-.708l.646.647 1.646-1.647a.5.5 0 0 1 .708.708zM7 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zm0-5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 8a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/><path d=""/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Form">Form</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Form::make() · Inputmask, Tom Select</div>
+</div>
+</div>
+</td>
+<td>Forms</td>
+<td><span class="badge text-bg-success rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Stable</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-form">Docs coverage of Form</span><span class="caelrik-progress-value" aria-hidden="true">92%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="92" aria-labelledby="g-docs-form">92%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Today, 11:05</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Form"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="scheduler" aria-label="Select Scheduler"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm-5 3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Scheduler">Scheduler</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Scheduler::make() · FullCalendar</div>
+</div>
+</div>
+</td>
+<td>Planning</td>
+<td><span class="badge text-bg-success rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Stable</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-scheduler">Docs coverage of Scheduler</span><span class="caelrik-progress-value" aria-hidden="true">88%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="88" aria-labelledby="g-docs-scheduler">88%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Yesterday</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Scheduler"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="filemanager" aria-label="Select File manager"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v.64c.57.265.94.876.856 1.546l-.64 5.124A2.5 2.5 0 0 1 12.733 15H3.266a2.5 2.5 0 0 1-2.481-2.19l-.64-5.124A1.5 1.5 0 0 1 1 6.14zM2 6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3H2.5a.5.5 0 0 0-.5.5zm-.367 1a.5.5 0 0 0-.496.562l.64 5.124A1.5 1.5 0 0 0 3.266 14h9.468a1.5 1.5 0 0 0 1.489-1.314l.64-5.124A.5.5 0 0 0 14.367 7z"/><path d=""/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of File manager">File manager</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">FileManager::make() · elFinder</div>
+</div>
+</div>
+</td>
+<td>Documents</td>
+<td><span class="badge text-bg-success rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Stable</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-filemanager">Docs coverage of File manager</span><span class="caelrik-progress-value" aria-hidden="true">84%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="84" aria-labelledby="g-docs-filemanager">84%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Dec 14</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for File manager"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="chart" aria-label="Select Chart"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 1.018a7 7 0 0 0-4.79 11.566L7.5 7.793zm1 0V7.5h6.482A7 7 0 0 0 8.5 1.018M14.982 8.5H8.207l-4.79 4.79A7 7 0 0 0 14.982 8.5M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8"/><path d=""/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Chart">Chart</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Chart::make() · Apache ECharts</div>
+</div>
+</div>
+</td>
+<td>Charts</td>
+<td><span class="badge text-bg-success rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Stable</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-chart">Docs coverage of Chart</span><span class="caelrik-progress-value" aria-hidden="true">90%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="90" aria-labelledby="g-docs-chart">90%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Dec 13</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="editor" aria-label="Select Rich text editor"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Rich text editor">Rich text editor</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Field::editor() · Quill</div>
+</div>
+</div>
+</td>
+<td>Editors</td>
+<td><span class="badge text-bg-info rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>In review</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-info">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-editor">Docs coverage of Rich text editor</span><span class="caelrik-progress-value" aria-hidden="true">78%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="78" aria-labelledby="g-docs-editor">78%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Dec 12</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Rich text editor"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="gantt" aria-label="Select Gantt"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M.5 0a.5.5 0 0 1 .5.5v15a.5.5 0 0 1-1 0V.5A.5.5 0 0 1 .5 0M2 1.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1-.5-.5zm2 4a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z"/><path d=""/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Gantt">Gantt</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Gantt::make() · Native</div>
+</div>
+</div>
+</td>
+<td>Planning</td>
+<td><span class="badge text-bg-warning rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Beta</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-warning">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-gantt">Docs coverage of Gantt</span><span class="caelrik-progress-value" aria-hidden="true">63%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="63" aria-labelledby="g-docs-gantt">63%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Dec 10</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Gantt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="taskboard" aria-label="Select Task board"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm-11-1a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M6.5 3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm-4 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z"/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Task board">Task board</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">TaskBoard::make() · Native</div>
+</div>
+</div>
+</td>
+<td>Planning</td>
+<td><span class="badge text-bg-warning rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Beta</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-warning">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-taskboard">Docs coverage of Task board</span><span class="caelrik-progress-value" aria-hidden="true">57%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="57" aria-labelledby="g-docs-taskboard">57%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Dec 9</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Task board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+<tr class="">
+<td class="caelrik-grid-select" style="padding-left: 0.875rem"><input type="checkbox" class="form-check-input" name="ids[]" value="tabs" aria-label="Select Tabs"></td>
+<td>
+<div style="display: flex; gap: 0.75rem; align-items: center">
+<span class="demo-icon-tile"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.235 1.559a.5.5 0 0 0-.47 0l-7.5 4a.5.5 0 0 0 0 .882L3.188 8 .264 9.559a.5.5 0 0 0 0 .882l7.5 4a.5.5 0 0 0 .47 0l7.5-4a.5.5 0 0 0 0-.882L12.813 8l2.922-1.559a.5.5 0 0 0 0-.882zm3.515 7.008L14.438 10 8 13.433 1.562 10 4.25 8.567l3.515 1.874a.5.5 0 0 0 .47 0zM8 9.433 1.562 6 8 2.567 14.438 6z"/><path d=""/></svg></span>
+<div style="min-width: 0">
+<button type="button" class="demo-row-open" aria-label="Show details of Tabs">Tabs</button>
+<div style="font-size: 0.8125rem; color: var(--bs-secondary-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Tabs::make() · Bootstrap</div>
+</div>
+</div>
+</td>
+<td>Layout</td>
+<td><span class="badge text-bg-success rounded-pill" style="display: inline-flex; align-items: center; gap: 0.35rem"><span aria-hidden="true" style="width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor"></span>Stable</span></td>
+<td>
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary">
+<div class="caelrik-progress-text" style="margin-bottom: 0.3rem"><span class="caelrik-progress-label visually-hidden" id="g-docs-tabs">Docs coverage of Tabs</span><span class="caelrik-progress-value" aria-hidden="true">94%</span></div>
+<progress class="caelrik-progress-bar" max="100" value="94" aria-labelledby="g-docs-tabs">94%</progress>
+</div>
+</td>
+<td style="color: var(--bs-secondary-color); white-space: nowrap">Dec 7</td>
+<td style="text-align: right; padding-right: 0.875rem"><button type="button" class="btn btn-sm caelrik-action-button btn-outline-secondary" style="border-color: transparent" aria-label="More actions for Tabs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" class="bi caelrik-icon" focusable="false" aria-hidden="true"><path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></button></td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.75rem 0.875rem; border-top: 1px solid var(--bs-border-color)">
+<p style="margin: 0; font-size: 0.8125rem; color: var(--bs-secondary-color)">Showing 9 of 32 components</p>
+<nav aria-label="Pages">
+<ul class="pagination pagination-sm" style="margin: 0">
+<li class="page-item disabled"><span class="page-link">Previous</span></li>
+<li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+<li class="page-item"><a class="page-link" href="#app-main">2</a></li>
+<li class="page-item"><a class="page-link" href="#app-main">3</a></li>
+<li class="page-item"><a class="page-link" href="#app-main">4</a></li>
+<li class="page-item"><a class="page-link" href="#app-main">Next</a></li>
+</ul>
+</nav>
+</div>
+</section>
+
+<section class="card" aria-labelledby="d-title" style="flex: 1 1 340px; min-width: 0">
+<div class="card-body" style="padding: 1.125rem">
+<div style="display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.875rem">
+<span class="demo-icon-tile" style="width: 2.5rem; height: 2.5rem; background: var(--bs-primary-bg-subtle); color: var(--bs-primary-text-emphasis); font-size: 1.125rem"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/><path d=""/></svg></span>
+<div style="flex: 1; min-width: 0">
+<h2 id="d-title" class="h5" style="margin: 0 0 0.25rem; font-weight: 600">Grid</h2>
+<p style="margin: 0; font-size: 0.8125rem; color: var(--bs-secondary-color)">Grid::make()</p>
+</div>
+<span class="badge text-bg-success rounded-pill">Stable</span>
+</div>
+<p style="margin: 0 0 1rem; color: var(--bs-secondary-color)">Server-side paging, sorting and search, inline and cell editing, row selection and export to CSV.</p>
+
+<div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem">
+<div class="caelrik-progress caelrik-progress-md caelrik-progress-primary" id="dp1"><div class="caelrik-progress-text"><span class="caelrik-progress-label" id="dp1-label">Docs coverage</span><span class="caelrik-progress-value" aria-hidden="true">96%</span></div><progress class="caelrik-progress-bar" max="100" value="96" aria-labelledby="dp1-label">96%</progress></div>
+<div class="caelrik-progress caelrik-progress-success caelrik-progress-md" id="dp2"><div class="caelrik-progress-text"><span class="caelrik-progress-label" id="dp2-label">Tests passing</span><span class="caelrik-progress-value" aria-hidden="true">100%</span></div><progress class="caelrik-progress-bar" max="100" value="100" aria-labelledby="dp2-label">100%</progress></div>
+</div>
+
+<dl style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; margin: 0 0 1.125rem; font-size: 0.8125rem">
+<div><dt style="font-weight: 500; color: var(--bs-secondary-color)">Category</dt><dd style="margin: 0">Data</dd></div>
+<div><dt style="font-weight: 500; color: var(--bs-secondary-color)">Enhanced with</dt><dd style="margin: 0">DataTables</dd></div>
+<div><dt style="font-weight: 500; color: var(--bs-secondary-color)">Adapters</dt><dd style="margin: 0">Plain PHP, Laravel, Symfony</dd></div>
+<div><dt style="font-weight: 500; color: var(--bs-secondary-color)">Updated</dt><dd style="margin: 0">Today, 18:38</dd></div>
+</dl>
+
+<form id="f" class="caelrik-form" action="" method="POST" style="border-top: 1px solid var(--bs-border-color); padding-top: 1rem">
+<h3 class="h6" style="font-weight: 600; margin: 0 0 0.875rem">Edit details</h3>
+<div class="mb-3"><label for="f-name" class="form-label">Name <span class="caelrik-required" aria-hidden="true">*</span></label><input id="f-name" name="name" required aria-describedby="f-name-help" type="text" class="form-control" value="Grid"><div id="f-name-help" class="form-text">Shown in the docs and the component index.</div></div>
+<div class="mb-3"><label for="f-cat" class="form-label">Category</label><select id="f-cat" name="cat" class="form-select" value="Data">
+<option value="Data">Data</option><option value="Charts">Charts</option><option value="Planning">Planning</option><option value="Forms">Forms</option><option value="Editors">Editors</option><option value="Documents">Documents</option><option value="Layout">Layout</option><option value="Feedback">Feedback</option>
+</select></div>
+<div class="mb-3">
+<p class="form-label" id="f-tags-label" style="margin-bottom: 0.5rem">Tags</p>
+<div role="group" aria-labelledby="f-tags-label" style="display: flex; flex-wrap: wrap; gap: 0.375rem">
+
+<span class="caelrik-chip"><span class="caelrik-chip-label">Server paging</span><input type="hidden" name="tags[]" value="Server paging"><button type="button" class="caelrik-chip-remove" aria-label="Remove Server paging"><span aria-hidden="true">×</span></button></span>
+
+<span class="caelrik-chip"><span class="caelrik-chip-label">Inline edit</span><input type="hidden" name="tags[]" value="Inline edit"><button type="button" class="caelrik-chip-remove" aria-label="Remove Inline edit"><span aria-hidden="true">×</span></button></span>
+
+<span class="caelrik-chip"><span class="caelrik-chip-label">Export</span><input type="hidden" name="tags[]" value="Export"><button type="button" class="caelrik-chip-remove" aria-label="Remove Export"><span aria-hidden="true">×</span></button></span>
+
+</div>
+</div>
+<div class="mb-3"><fieldset id="f-rating-group" class="caelrik-rating"><legend class="form-label fs-6">Maturity</legend><div class="caelrik-rating-stars"><input type="radio" id="f-rating" name="rating" value="1" class="visually-hidden caelrik-rating-input"><label for="f-rating" class="caelrik-rating-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg><span class="visually-hidden">1 of 5</span></label><input type="radio" id="f-rating-2" name="rating" value="2" class="visually-hidden caelrik-rating-input"><label for="f-rating-2" class="caelrik-rating-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg><span class="visually-hidden">2 of 5</span></label><input type="radio" id="f-rating-3" name="rating" value="3" class="visually-hidden caelrik-rating-input"><label for="f-rating-3" class="caelrik-rating-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg><span class="visually-hidden">3 of 5</span></label><input type="radio" id="f-rating-4" name="rating" value="4" class="visually-hidden caelrik-rating-input"><label for="f-rating-4" class="caelrik-rating-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg><span class="visually-hidden">4 of 5</span></label><input type="radio" id="f-rating-5" name="rating" value="5" class="visually-hidden caelrik-rating-input" checked><label for="f-rating-5" class="caelrik-rating-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96z"/></svg><span class="visually-hidden">5 of 5</span></label></div></fieldset></div>
+<div class="mb-3 form-check form-switch"><input id="f-pub" name="pub" type="checkbox" role="switch" value="1" class="form-check-input" checked><label for="f-pub" class="form-check-label">Listed in the docs</label></div>
+<div class="mb-3"><label for="f-code" class="form-label">Release code</label>
+<div class="caelrik-otp" style="--caelrik-otp-length: 6">
+<div class="caelrik-otp-slots" aria-hidden="true">
+<span class="caelrik-otp-slot is-active"></span><span class="caelrik-otp-slot"></span><span class="caelrik-otp-slot"></span><span class="caelrik-otp-slot"></span><span class="caelrik-otp-slot"></span><span class="caelrik-otp-slot"></span>
+</div>
+<input id="f-code" name="code" type="text" autocomplete="one-time-code" pattern="[0-9]{6}" class="form-control caelrik-otp-input" aria-describedby="f-code-help" value="">
+</div>
+<div id="f-code-help" class="form-text">The 6-digit code from your authenticator, to publish a release.</div>
+</div>
+<div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+<button type="submit" class="btn btn-primary">Save changes</button>
+<button type="button" class="btn caelrik-action-button btn-outline-secondary">Cancel</button>
+</div>
+</form>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+
+
+<div class="toast-container position-fixed p-3 caelrik-toasts bottom-0 end-0" style="z-index: 1090">
+<div class="toast fade show caelrik-toast caelrik-toast-success" role="status">
+<div class="d-flex align-items-start">
+<div class="toast-body d-flex gap-2 align-items-start"><svg class="caelrik-toast-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor" width="1.125em" height="1.125em" style="flex: none; margin-top: 0.1rem"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/></svg>
+<span class="caelrik-toast-message"><strong style="display: block; font-weight: 600">Theme applied</strong><span style="color: var(--bs-secondary-color)" id="demo-toast-text">Caelrik Glass passes all 20 contrast checks.</span></span></div>
+<button type="button" class="btn-close me-2 mt-2 caelrik-toast-dismiss" aria-label="Dismiss"></button>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="demo-picker">
+  <label for="demo-theme-picker">Theme</label>
+  <select id="demo-theme-picker"></select>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById('demo-root');
+    var button = document.getElementById('demo-mode');
+    var picker = document.getElementById('demo-theme-picker');
+    function setMode(mode) {
+      root.setAttribute('data-bs-theme', mode);
+      button.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+    }
+    setMode(demoMode);
+    document.getElementById('demo-toast-text').textContent = CAELRIK_THEMES[demoTheme].name + ' passes all 20 contrast checks.';
+    document.title = CAELRIK_THEMES[demoTheme].name + ' | Caelrik themes';
+    button.addEventListener('click', function () {
+      demoMode = demoMode === 'dark' ? 'light' : 'dark';
+      setMode(demoMode);
+      demoParams.set('mode', demoMode);
+      history.replaceState(null, '', '?' + demoParams.toString());
+    });
+    Object.keys(CAELRIK_THEMES).forEach(function (key) {
+      var option = new Option(CAELRIK_THEMES[key].name, key, false, key === demoTheme);
+      picker.add(option);
+    });
+    picker.addEventListener('change', function () {
+      demoParams.set('theme', picker.value);
+      location.search = demoParams.toString();
+    });
+  })();
+</script>
+</body>
+</html>

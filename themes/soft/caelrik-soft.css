@@ -1,0 +1,297 @@
+/* Caelrik UI theme "Caelrik Soft". Load it after caelrik.css. */
+:root,
+[data-bs-theme=light] {
+  --bs-primary: #6d3fd1;
+  --bs-primary-rgb: 109, 63, 209;
+  --bs-link-color: #6d3fd1;
+  --bs-link-color-rgb: 109, 63, 209;
+  --bs-link-hover-color: #552fa8;
+  --bs-link-hover-color-rgb: 85, 47, 168;
+  --bs-primary-text-emphasis: #552fa8;
+  --bs-body-bg: #fbf8ff;
+  --bs-body-bg-rgb: 251, 248, 255;
+  --bs-body-color: #24203a;
+  --bs-body-color-rgb: 36, 32, 58;
+  --bs-secondary-color: #635d7d;
+  --bs-tertiary-bg: #f3eefc;
+  --bs-tertiary-bg-rgb: 243, 238, 252;
+  --bs-border-color: #e4dcf5;
+  --bs-focus-ring-color: rgba(109, 63, 209, 0.25);
+  --bs-form-invalid-color: #b4235a;
+  --bs-form-invalid-border-color: #b4235a;
+  --bs-danger-text-emphasis: #b4235a;
+  --caelrik-primary: #6d3fd1;
+  --caelrik-on-primary: #ffffff;
+  --caelrik-primary-hover: #552fa8;
+  --caelrik-input-border: #8a80a8;
+}
+
+[data-bs-theme=dark] {
+  --bs-primary: #c4adff;
+  --bs-primary-rgb: 196, 173, 255;
+  --bs-link-color: #c4adff;
+  --bs-link-color-rgb: 196, 173, 255;
+  --bs-link-hover-color: #dacdff;
+  --bs-link-hover-color-rgb: 218, 205, 255;
+  --bs-primary-text-emphasis: #dacdff;
+  --bs-body-bg: #141123;
+  --bs-body-bg-rgb: 20, 17, 35;
+  --bs-body-color: #eeeaf9;
+  --bs-body-color-rgb: 238, 234, 249;
+  --bs-secondary-color: #aaa3c4;
+  --bs-tertiary-bg: #1d1931;
+  --bs-tertiary-bg-rgb: 29, 25, 49;
+  --bs-border-color: #2f2948;
+  --bs-focus-ring-color: rgba(196, 173, 255, 0.25);
+  --bs-form-invalid-color: #ff9bbd;
+  --bs-form-invalid-border-color: #ff9bbd;
+  --bs-danger-text-emphasis: #ff9bbd;
+  --caelrik-primary: #c4adff;
+  --caelrik-on-primary: #1b1233;
+  --caelrik-primary-hover: #dacdff;
+  --caelrik-input-border: #6f6890;
+}
+
+:root {
+  --bs-border-radius: 1rem;
+  --caelrik-radius: 1rem;
+  --bs-body-font-family: Quicksand, system-ui, sans-serif;
+  --caelrik-surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--caelrik-on-primary);
+  --bs-btn-bg: var(--caelrik-primary);
+  --bs-btn-border-color: var(--caelrik-primary);
+  --bs-btn-hover-color: var(--caelrik-on-primary);
+  --bs-btn-hover-bg: var(--caelrik-primary-hover);
+  --bs-btn-hover-border-color: var(--caelrik-primary-hover);
+  --bs-btn-active-color: var(--caelrik-on-primary);
+  --bs-btn-active-bg: var(--caelrik-primary-hover);
+  --bs-btn-active-border-color: var(--caelrik-primary-hover);
+  --bs-btn-disabled-color: var(--caelrik-on-primary);
+  --bs-btn-disabled-bg: var(--caelrik-primary);
+  --bs-btn-disabled-border-color: var(--caelrik-primary);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--caelrik-primary);
+  --bs-btn-border-color: var(--caelrik-primary);
+  --bs-btn-hover-color: var(--caelrik-on-primary);
+  --bs-btn-hover-bg: var(--caelrik-primary);
+  --bs-btn-hover-border-color: var(--caelrik-primary);
+  --bs-btn-active-color: var(--caelrik-on-primary);
+  --bs-btn-active-bg: var(--caelrik-primary-hover);
+  --bs-btn-active-border-color: var(--caelrik-primary-hover);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+  border-color: var(--caelrik-input-border);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--caelrik-primary);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--caelrik-primary);
+  border-color: var(--caelrik-primary);
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--caelrik-primary);
+  --bs-nav-pills-link-active-color: var(--caelrik-on-primary);
+}
+
+.pagination {
+  --bs-pagination-active-bg: var(--caelrik-primary);
+  --bs-pagination-active-border-color: var(--caelrik-primary);
+  --bs-pagination-active-color: var(--caelrik-on-primary);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+/* ------------------------------------------------------------------------------------------
+ * Caelrik Soft: friendly and rounded. Lavender tints, pill buttons, fields and badges, and
+ * borderless cards that float on a soft coloured shadow.
+ * Custom properties and light overrides of Bootstrap 5.3 and caelrik.css only: load it after
+ * caelrik.css. Quicksand is not loaded here: add it to your page.
+ * ---------------------------------------------------------------------------------------- */
+
+:root {
+  --bs-border-radius-sm: 0.75rem;
+  --bs-border-radius-lg: 1.25rem;
+  --bs-body-font-weight: 500;
+}
+
+:root,
+[data-bs-theme=light] {
+  --bs-secondary-bg: #ebe3f8;
+  --bs-primary-bg-subtle: #ede8f9;
+  --bs-primary-border-subtle: #ccbcef;
+  --caelrik-panel-bg: #ffffff;
+  --caelrik-row-selected: rgba(109, 63, 209, 0.08);
+  --caelrik-row-hover: rgba(var(--bs-body-color-rgb), 0.03);
+}
+
+[data-bs-theme=dark] {
+  --bs-secondary-bg: #2a2442;
+  --bs-primary-bg-subtle: #37304f;
+  --bs-primary-border-subtle: #5e537f;
+  --caelrik-panel-bg: #19152b;
+  --caelrik-row-selected: rgba(196, 173, 255, 0.14);
+  --caelrik-row-hover: rgba(var(--bs-body-color-rgb), 0.04);
+}
+
+/* Panels and the sidebar: solid, on the panel colour. */
+.card {
+  --bs-card-bg: var(--caelrik-panel-bg);
+  --bs-card-border-color: var(--bs-border-color);
+  --bs-card-cap-bg: transparent;
+}
+
+.caelrik-admin-sidebar {
+  --bs-offcanvas-bg: var(--caelrik-panel-bg);
+  background-color: var(--caelrik-panel-bg);
+}
+
+/* Navigation: quiet links, the current page tinted, counts as plain numbers. */
+.caelrik-nav-link {
+  min-height: 2rem;
+  padding: 0.3125rem 0.625rem;
+  border-radius: var(--bs-border-radius);
+  font-weight: 500;
+}
+
+.caelrik-nav-link:hover {
+  background-color: rgba(var(--bs-body-color-rgb), 0.05);
+}
+
+.caelrik-nav-link[aria-current] {
+  background-color: var(--bs-primary-bg-subtle);
+  color: var(--bs-primary-text-emphasis);
+}
+
+.caelrik-nav-badge.badge {
+  background-color: transparent !important;
+  color: inherit !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--caelrik-panel-bg);
+}
+
+/* Focus: a solid 2px ring, easier to see than Bootstrap's 25% tint. */
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus-visible,
+.caelrik-nav-link:focus-visible,
+.caelrik-chip-remove:focus-visible {
+  outline: 2px solid var(--caelrik-focus, var(--bs-primary));
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+  outline-offset: 0;
+}
+
+/* Badges: soft tints with readable text (Bootstrap's subtle pairs keep 4.5:1). */
+.badge { --bs-badge-font-weight: 600; }
+.badge.text-bg-primary { background-color: var(--bs-primary-bg-subtle) !important; color: var(--bs-primary-text-emphasis) !important; }
+.badge.text-bg-secondary { background-color: var(--bs-secondary-bg) !important; color: var(--bs-body-color) !important; }
+.badge.text-bg-success { background-color: var(--bs-success-bg-subtle) !important; color: var(--bs-success-text-emphasis) !important; }
+.badge.text-bg-danger { background-color: var(--bs-danger-bg-subtle) !important; color: var(--bs-danger-text-emphasis) !important; }
+.badge.text-bg-warning { background-color: var(--bs-warning-bg-subtle) !important; color: var(--bs-warning-text-emphasis) !important; }
+.badge.text-bg-info { background-color: var(--bs-info-bg-subtle) !important; color: var(--bs-info-text-emphasis) !important; }
+
+/* Grid: no stripes, muted headers, the selected row tinted. */
+.caelrik-grid {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--caelrik-row-hover);
+  --bs-table-active-bg: var(--caelrik-row-selected);
+  --bs-table-border-color: var(--bs-border-color);
+  margin-bottom: 0;
+}
+
+.caelrik-grid thead th {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.caelrik-grid > tbody > tr > * {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  vertical-align: middle;
+}
+
+.caelrik-grid > tbody > tr.selected > *,
+.caelrik-grid > tbody > tr:has(.caelrik-grid-select :checked) > * {
+  --bs-table-bg-state: var(--caelrik-row-selected);
+}
+
+/* Notifications: panels in the body colour, the icon carries the type. */
+.caelrik-toast,
+.caelrik-toast-success,
+.caelrik-toast-error,
+.caelrik-toast-info,
+.caelrik-toast-warning {
+  --bs-toast-color: var(--bs-body-color);
+  --bs-toast-bg: var(--caelrik-panel-bg);
+  --bs-toast-border-color: var(--bs-border-color);
+}
+
+.caelrik-toast-success .caelrik-toast-icon { color: var(--bs-success-text-emphasis); }
+.caelrik-toast-error .caelrik-toast-icon { color: var(--bs-danger-text-emphasis); }
+.caelrik-toast-info .caelrik-toast-icon { color: var(--bs-info-text-emphasis); }
+.caelrik-toast-warning .caelrik-toast-icon { color: var(--bs-warning-text-emphasis); }
+[data-bs-theme=dark] .caelrik-toast .btn-close { filter: var(--bs-btn-close-white-filter); }
+
+.caelrik-chip { background-color: var(--bs-secondary-bg); }
+.caelrik-form .caelrik-otp-slot { background-color: var(--caelrik-panel-bg); }
+
+h1, .h1, h2, .h2, h3, .h3 { font-weight: 700; }
+
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.125rem;
+  --bs-btn-border-radius: 50rem;
+  --bs-btn-border-radius-sm: 50rem;
+}
+
+.form-control,
+.form-select {
+  --bs-border-radius: 0.875rem;
+}
+
+.card {
+  --bs-card-border-color: transparent;
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 12px 32px -14px rgba(var(--bs-primary-rgb), 0.3), 0 2px 6px rgba(var(--bs-body-color-rgb), 0.05);
+}
+
+.caelrik-nav-link,
+.badge,
+.caelrik-chip {
+  border-radius: 50rem;
+}
+
+.caelrik-progress-bar {
+  height: 0.5rem;
+  border-radius: 50rem;
+}
+
+.caelrik-toast { --bs-toast-border-radius: 1rem; }
