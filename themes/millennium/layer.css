@@ -23,6 +23,7 @@
   --caelrik-balloon-color: #1b1b1b;
   --caelrik-th: linear-gradient(180deg, #fdfdf9 0%, #f0eee2 70%, #e2dfcd 100%);
   --caelrik-th-edge: #d6d2c0;
+  --caelrik-check-face: linear-gradient(180deg, #e6e3d6, #ffffff);
   --bs-border-radius-sm: 0.1875rem;
   --bs-border-radius-lg: 0.5rem;
   --bs-body-font-size: 0.8125rem;
@@ -40,6 +41,7 @@
   --caelrik-balloon-color: #f3f1dc;
   --caelrik-th: linear-gradient(180deg, #34405c 0%, #2b3550 100%);
   --caelrik-th-edge: #46537a;
+  --caelrik-check-face: none;
 }
 
 :root {
@@ -305,16 +307,14 @@ h1, .h1, h2, .h2, h3, .h3, .caelrik-admin-title {
   --bs-border-radius-sm: 0;
 }
 
-.form-check-input {
-  background-image: linear-gradient(180deg, #f2f1ea, #ffffff);
-}
+.form-check-input[type=checkbox]:not(:checked):not(:indeterminate) { background-image: var(--caelrik-check-face); }
+.form-switch .form-check-input[type=checkbox]:not(:checked) { background-image: var(--bs-form-switch-bg); }
 
 .form-check-input:checked {
   background-color: #2fae2f;
   border-color: #1f6f1f;
 }
 
-[data-bs-theme=dark] .form-check-input { background-image: none; }
 [data-bs-theme=dark] .form-check-input:checked { background-color: #2e8f2e; border-color: #7fdc7f; }
 
 /* Focus: the dotted focus box inside buttons; fields keep the solid ring. */
@@ -385,3 +385,16 @@ h1, .h1, h2, .h2, h3, .h3, .caelrik-admin-title {
 }
 
 .pagination { --bs-pagination-border-color: var(--caelrik-btn-edge); }
+
+.page-item.active .page-link {
+  border-color: #063a87;
+  background-color: var(--bs-primary);
+  background-image: var(--caelrik-btn-primary);
+  color: var(--caelrik-on-primary);
+  font-weight: 700;
+}
+
+[data-bs-theme=dark] .page-item.active .page-link { border-color: #a9cbff; }
+
+/* Avatars and other solid accent fills use the theme's text colour for the accent. */
+.text-bg-primary { color: var(--caelrik-on-primary) !important; }

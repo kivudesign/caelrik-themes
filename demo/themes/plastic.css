@@ -1,7 +1,7 @@
 /* Plastic demo extras: a soft candy backdrop and glossy tiles. */
 .demo-root { background-image: radial-gradient(40rem 26rem at 0 0, rgba(var(--bs-primary-rgb), 0.12), transparent 70%), radial-gradient(36rem 24rem at 100% 100%, rgba(32, 160, 220, 0.12), transparent 70%); }
 .demo-title { font-weight: 600; }
-.demo-brand-tile { border-radius: 50rem; background-image: var(--caelrik-gloss-primary); }
 .demo-icon-tile { border-radius: 0.75rem; background-image: var(--caelrik-gloss), var(--caelrik-gel-face); box-shadow: var(--caelrik-gel-inset), var(--caelrik-gel-shadow); }
 .demo-docs-box { border: 0; border-radius: 1.25rem; background-image: var(--caelrik-sheen); background-color: var(--bs-primary-bg-subtle); }
 .demo-kbd { border-radius: 0.5rem; background-image: var(--caelrik-gel-face); box-shadow: var(--caelrik-gel-inset), var(--caelrik-gel-shadow); }
+.demo-brand-tile { border-radius: 50rem; background-image: var(--caelrik-gloss-primary); }
