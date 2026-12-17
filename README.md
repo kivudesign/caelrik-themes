@@ -64,6 +64,12 @@ Neutral zinc greys, near-black buttons, thin borders and a soft focus ring, in t
 
 <img src="screenshots/zinc-light.png" alt="Caelrik Zinc in light mode" width="49%"> <img src="screenshots/zinc-dark.png" alt="Caelrik Zinc in dark mode" width="49%">
 
+### [Dash](themes/dash)
+
+White cards on a zinc page, a blue accent and light status badges, inspired by ReUI. File: `caelrik-dash.css`
+
+<img src="screenshots/dash-light.png" alt="Caelrik Dash in light mode" width="49%"> <img src="screenshots/dash-dark.png" alt="Caelrik Dash in dark mode" width="49%">
+
 Every theme has light and dark modes and passes all 20 of Caelrik's contrast checks in both.
 
 ## Use a theme

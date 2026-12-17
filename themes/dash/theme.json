@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Dash",
+    "light": {
+        "primary": "#2563eb",
+        "primaryHover": "#1d4ed8",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#fafafa",
+        "bodyColor": "#09090b",
+        "muted": "#6b6b74",
+        "surface": "#ffffff",
+        "border": "#e4e4e7",
+        "inputBorder": "#8b8b94",
+        "danger": "#dc2626"
+    },
+    "dark": {
+        "primary": "#60a5fa",
+        "primaryHover": "#93c5fd",
+        "onPrimary": "#0b1220",
+        "bodyBg": "#09090b",
+        "bodyColor": "#fafafa",
+        "muted": "#a1a1aa",
+        "surface": "#18181b",
+        "border": "#27272a",
+        "inputBorder": "#63636d",
+        "danger": "#f87171"
+    },
+    "radius": 0.5,
+    "fontFamily": "Inter, system-ui, sans-serif",
+    "shadow": "subtle"
+}
