@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Zinc",
+    "light": {
+        "primary": "#18181b",
+        "primaryHover": "#27272a",
+        "onPrimary": "#fafafa",
+        "bodyBg": "#ffffff",
+        "bodyColor": "#09090b",
+        "muted": "#6b6b74",
+        "surface": "#f4f4f5",
+        "border": "#e4e4e7",
+        "inputBorder": "#8b8b94",
+        "danger": "#dc2626"
+    },
+    "dark": {
+        "primary": "#fafafa",
+        "primaryHover": "#e4e4e7",
+        "onPrimary": "#18181b",
+        "bodyBg": "#09090b",
+        "bodyColor": "#fafafa",
+        "muted": "#a1a1aa",
+        "surface": "#18181b",
+        "border": "#27272a",
+        "inputBorder": "#63636d",
+        "danger": "#f87171"
+    },
+    "radius": 0.5,
+    "fontFamily": "Geist, Inter, system-ui, sans-serif",
+    "shadow": "subtle"
+}

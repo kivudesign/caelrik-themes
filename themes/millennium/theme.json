@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Millennium",
+    "light": {
+        "primary": "#0a5bc4",
+        "primaryHover": "#08469a",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#ece9d8",
+        "bodyColor": "#1b1b1b",
+        "muted": "#55524a",
+        "surface": "#f5f3ea",
+        "border": "#aca899",
+        "inputBorder": "#5a7ea6",
+        "danger": "#b3261e"
+    },
+    "dark": {
+        "primary": "#7fb2ff",
+        "primaryHover": "#a9cbff",
+        "onPrimary": "#08142b",
+        "bodyBg": "#1b2233",
+        "bodyColor": "#e6e9f0",
+        "muted": "#a5adbf",
+        "surface": "#252e44",
+        "border": "#3a4560",
+        "inputBorder": "#6b7b9c",
+        "danger": "#ff8f87"
+    },
+    "radius": 0.188,
+    "fontFamily": "Tahoma, Verdana, \"Segoe UI\", \"Noto Sans\", sans-serif",
+    "shadow": "subtle"
+}

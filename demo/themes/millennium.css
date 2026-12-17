@@ -1,0 +1,12 @@
+/* Millennium demo extras: a blue-sky desktop with the app as one window, labels on the blue task pane. */
+.demo-root { padding: 12px; box-sizing: border-box; background: linear-gradient(180deg, #4d8fe0 0%, #9cc6f2 70%, #7fb86a 70.5%, #4e9a3c 100%); }
+[data-bs-theme=dark] .demo-root { background: linear-gradient(180deg, #0f1f3d 0%, #24406e 70%, #1d3b2a 70.5%, #142a1d 100%); }
+.demo-root .caelrik-admin { overflow: hidden; border: 1px solid #0846a8; border-radius: 0.5rem 0.5rem 0 0; background-color: var(--bs-body-bg); box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35); }
+.demo-section-label { margin: 0.75rem 0.375rem 0.25rem; color: var(--caelrik-taskpane-label); font-weight: 700; letter-spacing: 0; text-transform: none; }
+.demo-brand-tile { border-radius: 0.1875rem; background: #ffffff; color: #0a55c8; }
+.demo-icon-tile { border: 1px solid var(--caelrik-btn-edge); border-radius: 0.1875rem; background: var(--caelrik-btn-face); color: var(--bs-body-color); }
+.demo-docs-box { border: 0; border-radius: 0.375rem; background-color: var(--caelrik-group-bg); color: var(--caelrik-group-color); }
+.demo-docs-box .text-body-secondary { color: var(--caelrik-group-color) !important; }
+.demo-kbd { border-color: var(--caelrik-btn-edge); background: var(--caelrik-btn-face); color: var(--bs-body-color); }
+.demo-row-open { color: #0a3a8c; text-decoration: underline; }
+[data-bs-theme=dark] .demo-row-open { color: #a9cbff; }

@@ -46,6 +46,24 @@ Lavender tints, pill shapes and borderless floating cards. File: `caelrik-soft.c
 
 <img src="screenshots/soft-light.png" alt="Caelrik Soft in light mode" width="49%"> <img src="screenshots/soft-dark.png" alt="Caelrik Soft in dark mode" width="49%">
 
+### [Millennium](themes/millennium)
+
+An early-2000s desktop: beige windows under glossy blue title bars, rounded gradient buttons, a blue task pane and segmented progress bars. File: `caelrik-millennium.css`
+
+<img src="screenshots/millennium-light.png" alt="Caelrik Millennium in light mode" width="49%"> <img src="screenshots/millennium-dark.png" alt="Caelrik Millennium in dark mode" width="49%">
+
+### [Plastic](themes/plastic)
+
+Glossy gel pill buttons, sunken fields and rounded cards that catch the light. File: `caelrik-plastic.css`
+
+<img src="screenshots/plastic-light.png" alt="Caelrik Plastic in light mode" width="49%"> <img src="screenshots/plastic-dark.png" alt="Caelrik Plastic in dark mode" width="49%">
+
+### [Zinc](themes/zinc)
+
+Neutral zinc greys, near-black buttons, thin borders and a soft focus ring, in the spirit of shadcn/ui. File: `caelrik-zinc.css`
+
+<img src="screenshots/zinc-light.png" alt="Caelrik Zinc in light mode" width="49%"> <img src="screenshots/zinc-dark.png" alt="Caelrik Zinc in dark mode" width="49%">
+
 Every theme has light and dark modes and passes all 20 of Caelrik's contrast checks in both.
 
 ## Use a theme

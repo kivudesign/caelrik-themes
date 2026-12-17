@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Plastic",
+    "light": {
+        "primary": "#c2185b",
+        "primaryHover": "#9c1047",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#f2f4f8",
+        "bodyColor": "#1c2230",
+        "muted": "#586174",
+        "surface": "#e7ebf2",
+        "border": "#cdd3de",
+        "inputBorder": "#7d889b",
+        "danger": "#b42318"
+    },
+    "dark": {
+        "primary": "#ff7aa8",
+        "primaryHover": "#ffa3c4",
+        "onPrimary": "#2a0614",
+        "bodyBg": "#12151c",
+        "bodyColor": "#e9ecf2",
+        "muted": "#a3abbb",
+        "surface": "#1b2029",
+        "border": "#2e3542",
+        "inputBorder": "#687286",
+        "danger": "#ff9b8f"
+    },
+    "radius": 0.875,
+    "fontFamily": "Fredoka, system-ui, sans-serif",
+    "shadow": "elevated"
+}
