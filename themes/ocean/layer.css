@@ -58,8 +58,6 @@
 }
 
 .caelrik-nav-badge.badge {
-  background-color: transparent !important;
-  color: inherit !important;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -167,6 +165,13 @@ h1, .h1, h2, .h2, h3, .h3 {
 
 .caelrik-nav-link[aria-current] {
   box-shadow: inset 3px 0 0 var(--bs-primary);
+}
+
+/* Top navigation (AdminLayout::topNavigation()): the current page is underlined, not marked
+ * on its left edge. */
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-link[aria-current],
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-group > .caelrik-nav-link[aria-current] {
+  box-shadow: inset 0 -3px 0 var(--bs-primary);
 }
 
 .caelrik-grid thead th {

@@ -214,8 +214,6 @@
 }
 
 .caelrik-nav-badge.badge {
-  background-color: transparent !important;
-  color: inherit !important;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }

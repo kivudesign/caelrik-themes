@@ -85,6 +85,8 @@ echo Assets::tags('/vendor/caelrik', customTheme: '/css/caelrik-classic.css');
 Laravel: `<x-caelrik-assets custom-theme="/css/caelrik-classic.css" />`
 Twig: `{{ caelrik_assets(customTheme: '/css/caelrik-classic.css') }}`
 
+The themes follow the admin layout's options added after Caelrik 0.9.0: `AdminLayout::breakpoint()`, `topNavigation()`, the badge colours of `Navigation::item()`, and the `--caelrik-sidebar-width` and `--caelrik-appbar-height` custom properties. Classic, Glass and Retro make the sidebar 15rem wide; set `--caelrik-sidebar-width` on `.caelrik-admin` to change it.
+
 Some themes use a web font that the CSS file does not load. Each theme's README says which one to add to your page; without it the text falls back to a system font.
 
 ## Try them
