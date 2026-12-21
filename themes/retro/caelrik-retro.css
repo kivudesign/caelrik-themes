@@ -206,11 +206,61 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   border: var(--caelrik-outline) solid var(--caelrik-ink);
 }
 
+:where(.caelrik-admin) {
+  --caelrik-sidebar-width: 15rem;
+}
+
+/* Beside the content from the layout's breakpoint (AdminLayout::breakpoint(), lg by default),
+ * as a drawer below it. The sizes follow --caelrik-sidebar-width and --caelrik-appbar-height. */
 @media (min-width: 992px) {
-  .caelrik-admin-sidebar {
-    top: 4.25rem;
-    flex-basis: 15rem;
-    max-height: calc(100vh - 5rem);
+  :where(.caelrik-admin:not(.caelrik-admin-sm, .caelrik-admin-md, .caelrik-admin-xl, .caelrik-admin-xxl)) .caelrik-admin-sidebar {
+    top: calc(var(--caelrik-appbar-height, 3.5rem) + 0.75rem);
+    flex-basis: var(--caelrik-sidebar-width);
+    max-height: calc(100vh - var(--caelrik-appbar-height, 3.5rem) - 1.5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+}
+
+@media (min-width: 576px) {
+  :where(.caelrik-admin-sm) .caelrik-admin-sidebar {
+    top: calc(var(--caelrik-appbar-height, 3.5rem) + 0.75rem);
+    flex-basis: var(--caelrik-sidebar-width);
+    max-height: calc(100vh - var(--caelrik-appbar-height, 3.5rem) - 1.5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+}
+
+@media (min-width: 768px) {
+  :where(.caelrik-admin-md) .caelrik-admin-sidebar {
+    top: calc(var(--caelrik-appbar-height, 3.5rem) + 0.75rem);
+    flex-basis: var(--caelrik-sidebar-width);
+    max-height: calc(100vh - var(--caelrik-appbar-height, 3.5rem) - 1.5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+}
+
+@media (min-width: 1200px) {
+  :where(.caelrik-admin-xl) .caelrik-admin-sidebar {
+    top: calc(var(--caelrik-appbar-height, 3.5rem) + 0.75rem);
+    flex-basis: var(--caelrik-sidebar-width);
+    max-height: calc(100vh - var(--caelrik-appbar-height, 3.5rem) - 1.5rem);
+    margin: 0.75rem 0 0.75rem 0.75rem;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+}
+
+@media (min-width: 1400px) {
+  :where(.caelrik-admin-xxl) .caelrik-admin-sidebar {
+    top: calc(var(--caelrik-appbar-height, 3.5rem) + 0.75rem);
+    flex-basis: var(--caelrik-sidebar-width);
+    max-height: calc(100vh - var(--caelrik-appbar-height, 3.5rem) - 1.5rem);
     margin: 0.75rem 0 0.75rem 0.75rem;
     border-radius: var(--bs-border-radius-lg);
     box-shadow: var(--bs-box-shadow);
@@ -239,8 +289,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 
 .caelrik-nav-badge.badge {
   border: 0;
-  background-color: transparent !important;
-  color: inherit !important;
   font-family: var(--caelrik-mono);
   font-weight: 400;
 }

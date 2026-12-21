@@ -97,8 +97,6 @@
 }
 
 .caelrik-nav-badge.badge {
-  background-color: transparent !important;
-  color: inherit !important;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -243,6 +241,29 @@ h1, .h1, h2, .h2, h3, .h3, .caelrik-admin-title {
   background-color: var(--bs-primary);
   color: var(--caelrik-on-primary);
   font-weight: 700;
+}
+
+/* Top navigation (AdminLayout::topNavigation()): white links on the title bar, without the
+ * sidebar's pale group behind them; the current page is a pale tab. */
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list {
+  padding: 0;
+  background-color: transparent;
+}
+
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-link,
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-group > .caelrik-nav-link {
+  color: var(--caelrik-titlebar-color);
+}
+
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-link:hover,
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-group > .caelrik-nav-link:hover {
+  color: var(--caelrik-titlebar-color);
+}
+
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-link[aria-current],
+.caelrik-appbar-nav .caelrik-nav-horizontal > .caelrik-nav-list > li > .caelrik-nav-group > .caelrik-nav-link[aria-current] {
+  background-color: var(--caelrik-group-bg);
+  color: var(--caelrik-group-color);
 }
 
 /* Buttons: rounded gradient faces with a dark blue edge and an amber glow on hover. */
