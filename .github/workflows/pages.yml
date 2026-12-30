@@ -1,0 +1,53 @@
+name: Pages
+
+# Publishes the theme gallery and the live demo to GitHub Pages: on every push to main, after the
+# Screenshots workflow has committed new pictures, and on demand.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Screenshots]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Put the site together
+        run: |
+          mkdir -p _site/themes
+          cp index.html _site/
+          cp -r gallery demo screenshots _site/
+          for dir in themes/*/; do
+            name=$(basename "$dir")
+            mkdir -p "_site/themes/$name"
+            cp "$dir/caelrik-$name.css" "_site/themes/$name/"
+          done
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,57 @@
+/* The theme gallery at the site's front page. It has its own neutral look, apart from the themes. */
+:root {
+  --bg: #f6f6f4; --surface: #fff; --text: #17181a; --muted: #5a5d63; --line: #dcdcd8;
+  --accent: #1f5fd1; --accent-hover: #184ba6; --on-accent: #fff; --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .06);
+  color-scheme: light;
+}
+:root[data-mode=dark] {
+  --bg: #121315; --surface: #1c1d20; --text: #ececec; --muted: #a6a9ae; --line: #303237;
+  --accent: #8ab4ff; --accent-hover: #a9c7ff; --on-accent: #0c1424; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+.skip { position: absolute; left: -999px; top: .5rem; padding: .5rem .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: .5rem; z-index: 10; }
+.skip:focus { left: .5rem; }
+
+.hero { padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--line); background: var(--surface); }
+.eyebrow { margin: 0 0 .5rem; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.eyebrow a { color: inherit; }
+h1 { margin: 0 0 .75rem; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.02em; }
+.lead { max-width: 42rem; margin: 0 0 1.5rem; font-size: 1.125rem; color: var(--muted); }
+.actions, .links { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+.btn:hover { color: var(--text); border-color: var(--muted); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.btn-sm { min-height: 2.125rem; padding: 0 .75rem; font-size: .875rem; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin: 2.25rem 0 1.25rem; }
+h2 { margin: 0; font-size: 1.375rem; }
+.mode { display: inline-flex; padding: .1875rem; border: 1px solid var(--line); border-radius: .625rem; background: var(--surface); }
+.mode button { min-height: 2.125rem; padding: 0 1rem; border: 0; border-radius: .4375rem; background: none; color: var(--muted); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+.mode button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: .875rem; background: var(--surface); box-shadow: var(--shadow); }
+.shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .25s ease; }
+.shot:hover img { transform: scale(1.03); }
+.body { display: flex; flex: 1; flex-direction: column; gap: .375rem; padding: 1rem 1.125rem 1.125rem; }
+.body h3 { margin: 0; font-size: 1.125rem; }
+.body p { flex: 1; margin: 0 0 .5rem; color: var(--muted); font-size: .9375rem; }
+
+.use { margin: 3rem 0 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: .875rem; background: var(--surface); }
+.use h2 { margin-bottom: .5rem; }
+.use p { color: var(--muted); }
+pre { overflow-x: auto; margin: 0 0 1rem; padding: .875rem 1rem; border-radius: .5rem; background: var(--bg); border: 1px solid var(--line); font-size: .875rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.foot { padding-top: 1rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .875rem; }
+
+@media (prefers-reduced-motion: reduce) { .shot img { transition: none; } .shot:hover img { transform: none; } }

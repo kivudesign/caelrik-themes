@@ -7,27 +7,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@caelrik/ui@0.8.8/public/caelrik.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="themes.js"></script>
 <script>
   // Pick the theme from ?theme= and the mode from ?mode= (light or dark). ?shot=1 hides the picker.
-  var CAELRIK_THEMES = {
-    classic: { name: 'Caelrik Classic', fonts: 'family=Pixelify+Sans:wght@400;600;700' },
-    glass: { name: 'Caelrik Glass', fonts: 'family=Inter:wght@400;500;600;700' },
-    retro: { name: 'Caelrik Retro', fonts: 'family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700' },
-    mono: { name: 'Caelrik Mono', fonts: 'family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500' },
-    forest: { name: 'Caelrik Forest', fonts: 'family=Nunito+Sans:wght@400;600;700' },
-    ocean: { name: 'Caelrik Ocean', fonts: 'family=Manrope:wght@400;500;600;700;800' },
-    soft: { name: 'Caelrik Soft', fonts: 'family=Quicksand:wght@500;600;700' },
-    millennium: { name: 'Caelrik Millennium', fonts: 'family=Noto+Sans:wght@400;700' },
-    plastic: { name: 'Caelrik Plastic', fonts: 'family=Fredoka:wght@400;500;600' },
-    zinc: { name: 'Caelrik Zinc', fonts: 'family=Geist:wght@400;500;600' },
-    dash: { name: 'Caelrik Dash', fonts: 'family=Inter:wght@400;500;600' },
-    signal: { name: 'Caelrik Signal', fonts: 'family=Atkinson+Hyperlegible:wght@400;700' },
-    kiln: { name: 'Caelrik Kiln', fonts: 'family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600' },
-    ledger: { name: 'Caelrik Ledger', fonts: 'family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Source+Sans+3:wght@400;600' },
-    phosphor: { name: 'Caelrik Phosphor', fonts: 'family=JetBrains+Mono:wght@400;500;700' },
-    tally: { name: 'Caelrik Tally', fonts: 'family=Public+Sans:wght@400;500;600' },
-    papercut: { name: 'Caelrik Paper cut', fonts: 'family=Figtree:wght@400;500;600;700&family=Baloo+2:wght@500;600' }
-  };
   var demoParams = new URLSearchParams(location.search);
   var demoTheme = CAELRIK_THEMES[demoParams.get('theme')] ? demoParams.get('theme') : 'classic';
   var demoMode = demoParams.get('mode') === 'dark' ? 'dark' : 'light';
@@ -493,17 +475,26 @@ Dark mode
 
 </div>
 
-<div class="demo-picker">
-  <label for="demo-theme-picker">Theme</label>
+<div class="demo-picker" role="region" aria-label="Theme picker">
+  <a class="demo-picker-home" href="../index.html">All themes</a>
+  <button type="button" class="demo-picker-step" id="demo-theme-prev" aria-label="Previous theme">&lsaquo;</button>
+  <label for="demo-theme-picker" class="demo-picker-label">Theme</label>
   <select id="demo-theme-picker"></select>
+  <button type="button" class="demo-picker-step" id="demo-theme-next" aria-label="Next theme">&rsaquo;</button>
 </div>
 <script>
   (function () {
     var button = document.getElementById('demo-mode');
     var picker = document.getElementById('demo-theme-picker');
+    var keys = Object.keys(CAELRIK_THEMES);
     function setMode(mode) {
       document.documentElement.setAttribute('data-bs-theme', mode);
       button.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+    }
+    function go(key) {
+      demoParams.set('theme', key);
+      demoParams.set('mode', demoMode);
+      location.search = demoParams.toString();
     }
     setMode(demoMode);
     document.getElementById('demo-toast-text').textContent = CAELRIK_THEMES[demoTheme].name + ' passes all 20 contrast checks.';
@@ -514,13 +505,15 @@ Dark mode
       demoParams.set('mode', demoMode);
       history.replaceState(null, '', '?' + demoParams.toString());
     });
-    Object.keys(CAELRIK_THEMES).forEach(function (key) {
-      var option = new Option(CAELRIK_THEMES[key].name, key, false, key === demoTheme);
-      picker.add(option);
+    keys.forEach(function (key) {
+      picker.add(new Option(CAELRIK_THEMES[key].name.replace(/^Caelrik /, ''), key, false, key === demoTheme));
     });
-    picker.addEventListener('change', function () {
-      demoParams.set('theme', picker.value);
-      location.search = demoParams.toString();
+    picker.addEventListener('change', function () { go(picker.value); });
+    document.getElementById('demo-theme-prev').addEventListener('click', function () {
+      go(keys[(keys.indexOf(demoTheme) + keys.length - 1) % keys.length]);
+    });
+    document.getElementById('demo-theme-next').addEventListener('click', function () {
+      go(keys[(keys.indexOf(demoTheme) + 1) % keys.length]);
     });
   })();
 </script>

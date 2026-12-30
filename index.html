@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caelrik themes</title>
+<meta name="description" content="Ready-made light and dark themes for Caelrik UI. Try each one live in the browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="gallery/gallery.css">
+<script src="demo/themes.js"></script>
+<script>
+  // Show the gallery in the visitor's last choice, or in their system's light or dark setting.
+  var galleryMode = null;
+  try { galleryMode = localStorage.getItem('caelrik-gallery-mode'); } catch (e) {}
+  if (galleryMode !== 'light' && galleryMode !== 'dark') galleryMode = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-mode', galleryMode);
+</script>
+</head>
+<body>
+<a class="skip" href="#themes">Skip to the themes</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Themes for <a href="https://kivudesign.github.io/caelrik">Caelrik UI</a></p>
+    <h1>Caelrik themes</h1>
+    <p class="lead"><span id="count">17</span> ready-made looks for the same admin screen, from a 1990s desktop to an amber terminal. Each has a light and a dark mode, and each passes all 20 of Caelrik's contrast checks in both.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="demo/index.html">Open the live demo</a>
+      <a class="btn" href="https://github.com/kivudesign/caelrik-themes">Get them on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="themes" class="wrap">
+  <div class="bar">
+    <h2>All themes</h2>
+    <div class="mode" role="group" aria-label="Show the themes in">
+      <button type="button" data-mode="light" aria-pressed="true">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <noscript><p>The list of themes needs JavaScript. You can still <a href="demo/index.html">open the live demo</a>, or see every theme on <a href="https://github.com/kivudesign/caelrik-themes">GitHub</a>.</p></noscript>
+
+  <section class="use" aria-labelledby="use-title">
+    <h2 id="use-title">Use a theme</h2>
+    <p>Download a theme's CSS file into your public folder, then pass it to Caelrik as <code>customTheme</code>:</p>
+    <pre><code>echo Assets::tags('/vendor/caelrik', customTheme: '/css/caelrik-kiln.css');</code></pre>
+    <p>Some themes use a web font that the CSS file does not load. Each theme's README on <a href="https://github.com/kivudesign/caelrik-themes">GitHub</a> says which one to add.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>MIT licensed, the same as Caelrik UI. The screens show sample data.</p>
+</footer>
+
+<script>
+  (function () {
+    var keys = Object.keys(CAELRIK_THEMES);
+    var grid = document.getElementById('grid');
+    var buttons = document.querySelectorAll('.mode button');
+    var mode = galleryMode;
+    document.getElementById('count').textContent = keys.length;
+
+    keys.forEach(function (key) {
+      var t = CAELRIK_THEMES[key];
+      var short = t.name.replace(/^Caelrik /, '');
+      var li = document.createElement('li');
+      li.className = 'card';
+      li.innerHTML =
+        '<a class="shot" data-key="' + key + '" href="#">' +
+          '<img alt="" loading="lazy" decoding="async" width="1440" height="900">' +
+        '</a>' +
+        '<div class="body">' +
+          '<h3></h3>' +
+          '<p></p>' +
+          '<div class="links">' +
+            '<a class="btn btn-primary btn-sm live" href="#">Try it live</a>' +
+            '<a class="btn btn-sm" download href="themes/' + key + '/caelrik-' + key + '.css">CSS file</a>' +
+          '</div>' +
+        '</div>';
+      li.querySelector('h3').textContent = short;
+      li.querySelector('p').textContent = t.about || '';
+      li.querySelector('.shot').setAttribute('aria-label', 'Try ' + short + ' live');
+      grid.appendChild(li);
+    });
+
+    function setMode(next) {
+      mode = next;
+      document.documentElement.setAttribute('data-mode', mode);
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false'); });
+      grid.querySelectorAll('.card').forEach(function (card, i) {
+        var key = keys[i];
+        var href = 'demo/index.html?theme=' + key + '&mode=' + mode;
+        var img = card.querySelector('img');
+        img.src = 'screenshots/' + key + '-' + mode + '.png';
+        img.alt = CAELRIK_THEMES[key].name + ' in ' + mode + ' mode';
+        card.querySelector('.shot').href = href;
+        card.querySelector('.live').href = href;
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        setMode(b.getAttribute('data-mode'));
+        try { localStorage.setItem('caelrik-gallery-mode', mode); } catch (e) {}
+      });
+    });
+    setMode(mode);
+  })();
+</script>
+</body>
+</html>
