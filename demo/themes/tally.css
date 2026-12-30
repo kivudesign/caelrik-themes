@@ -1,0 +1,6 @@
+/* Tally demo extras: small tiles and labels to match the dense layout. */
+.demo-title { font-weight: 600; }
+.demo-icon-tile { width: 1.5rem; height: 1.5rem; border-radius: var(--bs-border-radius-sm); }
+.demo-brand-tile { width: 1.5rem; height: 1.5rem; }
+.demo-section-label { margin: 0.5rem 0.5rem 0.125rem; font-size: 0.625rem; }
+.demo-docs-box { margin-top: 0.75rem; padding: 0.625rem; border-radius: var(--bs-border-radius); }

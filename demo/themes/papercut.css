@@ -1,0 +1,5 @@
+/* Paper cut demo extras: the brand in Baloo 2, round paper tiles and a docs sheet. */
+.demo-brand, .demo-title { font-family: var(--caelrik-display); font-weight: 600; }
+.demo-icon-tile { border-radius: 50rem; background: var(--bs-tertiary-bg); color: var(--bs-primary-text-emphasis); box-shadow: var(--caelrik-paper-lift); }
+.demo-brand-tile { background: var(--bs-primary); color: var(--caelrik-on-primary); }
+.demo-docs-box { border: 0; border-radius: var(--bs-border-radius-lg); background-color: var(--caelrik-panel-bg); box-shadow: var(--caelrik-paper-lift); }

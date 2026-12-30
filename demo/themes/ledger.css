@@ -1,0 +1,7 @@
+/* Ledger demo extras: small-caps section labels and ruled tiles, like a printed page. */
+.demo-title { font-weight: 700; }
+.demo-section-label { font-size: 0.875rem; font-variant: all-small-caps; letter-spacing: 0.06em; text-transform: none; }
+.demo-icon-tile { border: 1px solid var(--bs-body-color); border-radius: 0; background: transparent; color: var(--bs-body-color); }
+.demo-brand-tile { border: 0; }
+.demo-docs-box { border-radius: 0; border-width: 1px 0; border-color: var(--bs-body-color); background-color: transparent; }
+.demo-kbd { font-family: var(--caelrik-ui-sans); }
