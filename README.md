@@ -2,6 +2,8 @@
 
 Ready-made themes for [Caelrik UI](https://kivudesign.github.io/caelrik). Pick one, copy its CSS file into your project, and load it after `caelrik.css`.
 
+**[See every theme live](https://kivudesign.github.io/caelrik-themes/)**: a gallery of all the themes in light and dark, and the demo screen with a theme picker, in any browser.
+
 ## Themes
 
 ### [Classic](themes/classic)
@@ -127,7 +129,11 @@ Some themes use a web font that the CSS file does not load. Each theme's README 
 
 ## Try them
 
-`demo/index.html` shows Caelrik's components in an admin screen, with a theme picker and the app's own dark mode button. Serve the repository folder with any static server and open `/demo/`, for example `php -S localhost:8000` then http://localhost:8000/demo/. Pick a theme in the address too, with `?theme=forest&mode=dark`.
+The live site at https://kivudesign.github.io/caelrik-themes/ has a gallery of every theme and the demo screen, so anyone can try them without installing anything. Open a theme straight away with `?theme=` and `?mode=`, for example https://kivudesign.github.io/caelrik-themes/demo/index.html?theme=forest&mode=dark.
+
+`demo/index.html` shows Caelrik's components in an admin screen, with a theme picker (previous, next and a list) and the app's own dark mode button. `index.html` at the top of the repository is the gallery. To run both on your own computer, serve the repository folder with any static server, for example `php -S localhost:8000`, then open http://localhost:8000/.
+
+The site is published by the Pages workflow on every push to `main`, and again after the Screenshots workflow commits new pictures. It needs GitHub Pages turned on once, in the repository's Settings > Pages, with Source set to GitHub Actions.
 
 ## Screenshots
 
@@ -143,7 +149,7 @@ Some themes use a web font that the CSS file does not load. Each theme's README 
 ## Change or add a theme
 
 1. Run `composer install` once.
-2. Edit `theme.json` or `layer.css`, or add a new folder under `themes/` with both files. For a new theme, also add it to the list at the top of `demo/index.html`, with its Google Fonts, and add `demo/themes/<name>.css` for anything only the demo page needs.
+2. Edit `theme.json` or `layer.css`, or add a new folder under `themes/` with both files. For a new theme, also add it to the list in `demo/themes.js`, with its Google Fonts and a one-line description for the gallery, and add `demo/themes/<name>.css` for anything only the demo page needs.
 3. Run `composer build`. It checks the contrast of every theme and rebuilds each `caelrik-<name>.css`. A theme that fails a contrast check is not written.
 
 ## License
