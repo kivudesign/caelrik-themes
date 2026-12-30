@@ -2,7 +2,7 @@
 body { margin: 0; }
 .demo-root { position: relative; min-height: 100vh; background-color: var(--bs-body-bg); color: var(--bs-body-color); font-family: var(--bs-body-font-family); font-size: var(--bs-body-font-size); }
 .demo-root .caelrik-admin { min-height: 0; }
-.demo-root .caelrik-admin-sidebar { position: static; max-height: none; overflow: visible; }
+@media (min-width: 992px) { .demo-root .caelrik-admin-sidebar { position: static; max-height: none; overflow: visible; } }
 .demo-icon-tile { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: var(--bs-border-radius); background: var(--bs-secondary-bg); color: var(--bs-secondary-color); }
 .demo-brand { font-weight: 600; }
 .demo-brand-tile { width: 1.75rem; height: 1.75rem; background: var(--bs-primary); color: var(--caelrik-on-primary); }
@@ -15,10 +15,13 @@ body { margin: 0; }
 .demo-section-label { margin: 0.75rem 0.625rem 0.25rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bs-secondary-color); }
 [data-bs-theme=dark] .demo-when-light,
 [data-bs-theme=light] .demo-when-dark { display: none; }
-@media (max-width: 991.98px) { .demo-root .caelrik-admin-sidebar { margin: 0.75rem; border-radius: var(--bs-border-radius-lg); } }
+/* Below 992px the sidebar is a drawer (see the script at the end of index.html), or above the page if Bootstrap's script is missing. */
+@media (max-width: 991.98px) { html:not(.caelrik-js) .demo-root .caelrik-admin-sidebar { margin: 0.75rem; border-radius: var(--bs-border-radius-lg); } }
+/* The chips' remove buttons need caelrik.js, which the demo doesn't load. */
+.demo-root .caelrik-chip-remove { display: none; }
 
 /* The theme picker, left out of screenshots. It keeps its own neutral look so it reads the same on every theme. */
-.demo-picker { position: fixed; right: 1rem; bottom: 1rem; z-index: 2000; display: flex; gap: 0.375rem; align-items: center; padding: 0.375rem 0.5rem; border: 1px solid #c8c8c8; border-radius: 0.625rem; background: #fff; color: #111; font: 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
+.demo-picker { position: fixed; right: 1rem; bottom: 1rem; z-index: 1039; display: flex; gap: 0.375rem; align-items: center; padding: 0.375rem 0.5rem; border: 1px solid #c8c8c8; border-radius: 0.625rem; background: #fff; color: #111; font: 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); }
 .demo-picker select { font: inherit; min-height: 2rem; padding: 0 0.375rem; border: 1px solid #b4b4b4; border-radius: 0.375rem; background: #fff; color: #111; }
 .demo-picker-step { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid #b4b4b4; border-radius: 0.375rem; background: #fff; color: #111; font: 600 18px/1 system-ui, sans-serif; cursor: pointer; }
 .demo-picker-step:hover, .demo-picker select:hover { background: #f1f1f1; }
