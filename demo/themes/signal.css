@@ -1,0 +1,7 @@
+/* Signal demo extras: underlined row links and bold tiles in the text colour. */
+.demo-title { font-weight: 700; }
+.demo-row-open { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; font-weight: 700; }
+.demo-icon-tile { border: 2px solid var(--bs-body-color); background: var(--caelrik-panel-bg); color: var(--bs-body-color); }
+.demo-docs-box { border: 2px solid var(--bs-body-color); background-color: var(--caelrik-panel-bg); }
+.demo-section-label { color: var(--bs-body-color); font-weight: 700; }
+.demo-kbd { border-width: 2px; border-color: var(--bs-body-color); color: var(--bs-body-color); }

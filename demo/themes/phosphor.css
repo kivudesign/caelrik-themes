@@ -1,0 +1,7 @@
+/* Phosphor demo extras: a prompt before the title, the brand glowing, square tiles. */
+.demo-title { font-weight: 700; }
+.demo-title::before { content: "> "; color: var(--bs-primary); }
+.demo-brand { text-shadow: var(--caelrik-glow); }
+.demo-icon-tile { border: 1px solid var(--bs-border-color); background: transparent; color: var(--bs-primary); }
+.demo-brand-tile { border: 0; }
+.demo-section-label { color: var(--bs-primary-text-emphasis); }

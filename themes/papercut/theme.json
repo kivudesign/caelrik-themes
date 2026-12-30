@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Paper cut",
+    "light": {
+        "primary": "#0e6f8a",
+        "primaryHover": "#0b5a70",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#f4f1e8",
+        "bodyColor": "#0f2530",
+        "muted": "#4c6470",
+        "surface": "#e3eeee",
+        "border": "#d6e2e2",
+        "inputBorder": "#6f8b96",
+        "danger": "#b42318"
+    },
+    "dark": {
+        "primary": "#5fd4ec",
+        "primaryHover": "#94e3f3",
+        "onPrimary": "#04202a",
+        "bodyBg": "#07161d",
+        "bodyColor": "#e3f1f5",
+        "muted": "#93b0ba",
+        "surface": "#0e2029",
+        "border": "#1d3441",
+        "inputBorder": "#5d7c88",
+        "danger": "#ff9b8f"
+    },
+    "radius": 0.75,
+    "fontFamily": "Figtree, system-ui, sans-serif",
+    "shadow": "elevated"
+}

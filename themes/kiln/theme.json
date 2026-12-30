@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Kiln",
+    "light": {
+        "primary": "#b0461f",
+        "primaryHover": "#8f3716",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#faf6f0",
+        "bodyColor": "#2a1f18",
+        "muted": "#6b5a4d",
+        "surface": "#f1e9dd",
+        "border": "#e4d8c7",
+        "inputBorder": "#9a8775",
+        "danger": "#a3123d"
+    },
+    "dark": {
+        "primary": "#f08a5d",
+        "primaryHover": "#f6a985",
+        "onPrimary": "#2a1208",
+        "bodyBg": "#1a1411",
+        "bodyColor": "#f1e7dc",
+        "muted": "#b5a493",
+        "surface": "#241c17",
+        "border": "#3a2e26",
+        "inputBorder": "#8a7766",
+        "danger": "#ff8fa3"
+    },
+    "radius": 0.75,
+    "fontFamily": "Outfit, system-ui, sans-serif",
+    "shadow": "elevated"
+}

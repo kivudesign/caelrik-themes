@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Tally",
+    "light": {
+        "primary": "#4338ca",
+        "primaryHover": "#3730a3",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#ffffff",
+        "bodyColor": "#14161c",
+        "muted": "#5a6070",
+        "surface": "#f5f6f8",
+        "border": "#e2e5eb",
+        "inputBorder": "#858b99",
+        "danger": "#c0262d"
+    },
+    "dark": {
+        "primary": "#a5b4fc",
+        "primaryHover": "#c7d2fe",
+        "onPrimary": "#14123a",
+        "bodyBg": "#0f1117",
+        "bodyColor": "#e4e6ec",
+        "muted": "#9aa0ae",
+        "surface": "#171a22",
+        "border": "#262a35",
+        "inputBorder": "#636a7b",
+        "danger": "#f87171"
+    },
+    "radius": 0.25,
+    "fontFamily": "\"Public Sans\", system-ui, sans-serif",
+    "shadow": "none"
+}

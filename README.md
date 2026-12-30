@@ -70,6 +70,42 @@ White cards on a zinc page, a blue accent and light status badges, inspired by R
 
 <img src="screenshots/dash-light.png" alt="Caelrik Dash in light mode" width="49%"> <img src="screenshots/dash-dark.png" alt="Caelrik Dash in dark mode" width="49%">
 
+### [Signal](themes/signal)
+
+High contrast: black on white or white on black with a yellow accent, 2px outlines, underlined links and a focus ring that shows on any background. Its text pairs reach 7:1 (WCAG AAA). File: `caelrik-signal.css`
+
+<img src="screenshots/signal-light.png" alt="Caelrik Signal in light mode" width="49%"> <img src="screenshots/signal-dark.png" alt="Caelrik Signal in dark mode" width="49%">
+
+### [Kiln](themes/kiln)
+
+A terracotta accent on oat paper, Fraunces serif headings, pill buttons and warm shadows. File: `caelrik-kiln.css`
+
+<img src="screenshots/kiln-light.png" alt="Caelrik Kiln in light mode" width="49%"> <img src="screenshots/kiln-dark.png" alt="Caelrik Kiln in dark mode" width="49%">
+
+### [Ledger](themes/ledger)
+
+Editorial: serif text on newsprint, a wine accent, hairline rules and small-caps headers. File: `caelrik-ledger.css`
+
+<img src="screenshots/ledger-light.png" alt="Caelrik Ledger in light mode" width="49%"> <img src="screenshots/ledger-dark.png" alt="Caelrik Ledger in dark mode" width="49%">
+
+### [Phosphor](themes/phosphor)
+
+An amber terminal in a monospace font, designed dark mode first, with green-bar rows on paper in light mode. File: `caelrik-phosphor.css`
+
+<img src="screenshots/phosphor-light.png" alt="Caelrik Phosphor in light mode" width="49%"> <img src="screenshots/phosphor-dark.png" alt="Caelrik Phosphor in dark mode" width="49%">
+
+### [Tally](themes/tally)
+
+Dense: small type, compact controls and grid rows, a narrower sidebar and an indigo accent. File: `caelrik-tally.css`
+
+<img src="screenshots/tally-light.png" alt="Caelrik Tally in light mode" width="49%"> <img src="screenshots/tally-dark.png" alt="Caelrik Tally in dark mode" width="49%">
+
+### [Paper cut](themes/papercut)
+
+Layers of cut paper in sea colours: teal on sand or a deep sea, stacked cards, a scalloped app bar and paper waves. File: `caelrik-papercut.css`
+
+<img src="screenshots/papercut-light.png" alt="Caelrik Paper cut in light mode" width="49%"> <img src="screenshots/papercut-dark.png" alt="Caelrik Paper cut in dark mode" width="49%">
+
 Every theme has light and dark modes and passes all 20 of Caelrik's contrast checks in both.
 
 ## Use a theme
@@ -85,7 +121,7 @@ echo Assets::tags('/vendor/caelrik', customTheme: '/css/caelrik-classic.css');
 Laravel: `<x-caelrik-assets custom-theme="/css/caelrik-classic.css" />`
 Twig: `{{ caelrik_assets(customTheme: '/css/caelrik-classic.css') }}`
 
-The themes follow the admin layout's options added after Caelrik 0.9.0: `AdminLayout::breakpoint()`, `topNavigation()`, the badge colours of `Navigation::item()`, and the `--caelrik-sidebar-width` and `--caelrik-appbar-height` custom properties. Classic, Glass and Retro make the sidebar 15rem wide; set `--caelrik-sidebar-width` on `.caelrik-admin` to change it.
+The themes follow the admin layout's options added after Caelrik 0.9.0: `AdminLayout::breakpoint()`, `topNavigation()`, the badge colours of `Navigation::item()`, and the `--caelrik-sidebar-width` and `--caelrik-appbar-height` custom properties. Classic, Glass, Retro and Paper cut make the sidebar 15rem wide and Tally 13rem; set `--caelrik-sidebar-width` on `.caelrik-admin` to change it.
 
 Some themes use a web font that the CSS file does not load. Each theme's README says which one to add to your page; without it the text falls back to a system font.
 

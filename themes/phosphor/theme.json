@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Phosphor",
+    "light": {
+        "primary": "#8a5300",
+        "primaryHover": "#6b4000",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#f7f5ec",
+        "bodyColor": "#1c1a12",
+        "muted": "#5e5a48",
+        "surface": "#ecead9",
+        "border": "#d6d2bd",
+        "inputBorder": "#7d7860",
+        "danger": "#a8200d"
+    },
+    "dark": {
+        "primary": "#ffb000",
+        "primaryHover": "#ffc84d",
+        "onPrimary": "#1a1200",
+        "bodyBg": "#0d0b07",
+        "bodyColor": "#f3e3c3",
+        "muted": "#b39a6b",
+        "surface": "#17130c",
+        "border": "#3a3020",
+        "inputBorder": "#8a7348",
+        "danger": "#ff7a6b"
+    },
+    "radius": 0,
+    "fontFamily": "\"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "shadow": "none"
+}

@@ -1,0 +1,30 @@
+{
+    "name": "Caelrik Ledger",
+    "light": {
+        "primary": "#7a1f3d",
+        "primaryHover": "#5e1730",
+        "onPrimary": "#ffffff",
+        "bodyBg": "#f6f3ec",
+        "bodyColor": "#1a1814",
+        "muted": "#5f594d",
+        "surface": "#ece7db",
+        "border": "#d8d0bf",
+        "inputBorder": "#7f7766",
+        "danger": "#b3261e"
+    },
+    "dark": {
+        "primary": "#e8a0b4",
+        "primaryHover": "#f2c2cf",
+        "onPrimary": "#2a0a15",
+        "bodyBg": "#15130f",
+        "bodyColor": "#ece6d8",
+        "muted": "#aea594",
+        "surface": "#1e1b16",
+        "border": "#36312a",
+        "inputBorder": "#7e7566",
+        "danger": "#ff9580"
+    },
+    "radius": 0.125,
+    "fontFamily": "\"Source Serif 4\", Georgia, serif",
+    "shadow": "outlined"
+}
